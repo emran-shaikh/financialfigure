@@ -32,6 +32,8 @@ export const SITE = {
   description:
     "Free, fast and private US finance calculators. Work out your mortgage payment, take-home pay in any state, loan payoff and investment growth — with the formula and assumptions explained.",
   locale: "en_US",
+  /** Google AdSense publisher ID (ca-pub-...). */
+  adsenseClient: env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-5315598612324839",
 } as const;
 
 export const DISCLAIMER_SHORT =

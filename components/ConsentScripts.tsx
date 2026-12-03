@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import Script from "next/script";
 import { useConsent } from "@/lib/consent";
 
-const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 const GTM_ID = "GTM-PV6KPS2M";
 const CLARITY_ID = "zf2xtoowy8";
 
@@ -27,11 +26,11 @@ declare global {
 /**
  * Third-party tags for monetisation and analytics.
  *
- *  - **AdSense library** loads on every page as soon as a publisher ID is set.
- *    Google's crawler must find the AdSense code to verify the site and approve
- *    the account, so this tag is intentionally *not* gated behind consent. It
- *    only loads the library; no ad unit is rendered unless advertising is
- *    allowed (see AdSlot) and the CMP governs personalisation for EEA/UK/CH.
+ *  - **AdSense library** is placed directly in `<head>` in `app/layout.tsx`
+ *    so Google's site verification crawler always finds it in initial HTML.
+ *    No manual ad unit is rendered unless advertising consent is allowed
+ *    and a numeric AdSense ad-unit slot ID is configured (see AdSlot);
+ *    Auto Ads are governed by the CMP for EEA/UK/CH visitors.
  *  - **Google Tag Manager, Clarity and Ahrefs** load only while analytics
  *    consent is allowed. GTM receives Google Consent Mode defaults before it
  *    loads; Clarity receives its consent signal before its tag is inserted.
@@ -71,15 +70,6 @@ export default function ConsentScripts() {
 
   return (
     <>
-      {ADSENSE_CLIENT && (
-        <Script
-          id="adsbygoogle-lib"
-          strategy="afterInteractive"
-          crossOrigin="anonymous"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-        />
-      )}
-
       {consent.analytics && (
         <Script
           id="ahrefs-analytics"

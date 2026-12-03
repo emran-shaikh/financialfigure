@@ -10,12 +10,12 @@ import type { NextConfig } from "next";
  */
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://partner.googleadservices.com https://tpc.googlesyndication.com https://www.googletagmanager.com https://www.google-analytics.com https://adservice.google.com https://securepubads.g.doubleclick.net https://fundingchoicesmessages.google.com https://*.clarity.ms",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://partner.googleadservices.com https://tpc.googlesyndication.com https://www.googletagmanager.com https://www.google-analytics.com https://adservice.google.com https://securepubads.g.doubleclick.net https://fundingchoicesmessages.google.com https://*.adtrafficquality.google https://*.clarity.ms",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://pagead2.googlesyndication.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://*.doubleclick.net https://*.google.com https://*.clarity.ms https://c.bing.com",
-  "frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://pagead2.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com",
+  "connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.clarity.ms https://c.bing.com",
+  "frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.adtrafficquality.google",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

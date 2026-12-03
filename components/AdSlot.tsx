@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { useConsent } from "@/lib/consent";
+import { SITE } from "@/lib/site";
 
-const CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+const CLIENT_ID = SITE.adsenseClient;
 
 interface AdSlotProps {
   /** The AdSense ad unit slot id (data-ad-slot). */
@@ -36,7 +37,10 @@ export default function AdSlot({ slotId, minHeight = 280, format = "auto", class
   const consent = useConsent();
   const pushed = useRef(false);
 
-  const allowed = Boolean(CLIENT_ID) && consent.advertising;
+  // AdSense requires numeric data-ad-slot IDs for manual ad units.
+  // Non-numeric semantic names fall back to Auto Ads (no empty placeholder boxes or 400 errors).
+  const numericSlotId = slotId && /^\d+$/.test(slotId) ? slotId : undefined;
+  const allowed = Boolean(CLIENT_ID) && Boolean(numericSlotId) && consent.advertising;
 
   useEffect(() => {
     if (!allowed || pushed.current) return;
@@ -48,33 +52,16 @@ export default function AdSlot({ slotId, minHeight = 280, format = "auto", class
     }
   }, [allowed]);
 
-  if (!CLIENT_ID) {
-    // In development show the reserved space so layout stability is easy to eyeball.
-    if (process.env.NODE_ENV === "development") {
-      return (
-        <div
-          className={`ad-slot my-8 ${className}`}
-          style={{ minHeight }}
-          aria-hidden="true"
-          data-ad-slot={slotId}
-        >
-          Reserved ad space — {minHeight}px (no publisher ID configured)
-        </div>
-      );
-    }
-    return null;
-  }
-
   if (!allowed) return null;
 
   return (
-    <div className={`my-8 ${className}`} style={{ minHeight }} data-ad-slot={slotId}>
+    <div className={`my-8 ${className}`} style={{ minHeight }} data-ad-slot={numericSlotId}>
       <span className="sr-only">Advertisement</span>
       <ins
         className="adsbygoogle block"
         style={{ display: "block", minHeight }}
         data-ad-client={CLIENT_ID}
-        {...(slotId ? { "data-ad-slot": slotId } : {})}
+        data-ad-slot={numericSlotId}
         data-ad-format={format}
         data-full-width-responsive="true"
       />
