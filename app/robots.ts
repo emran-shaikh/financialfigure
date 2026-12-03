@@ -17,6 +17,14 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "Googlebot-Favicons",
         allow: "/",
       },
+      {
+        userAgent: "Mediapartners-Google",
+        allow: "/",
+      },
+      {
+        userAgent: "Google-Display-Ads-Bot",
+        allow: "/",
+      },
     ],
     sitemap: `${SITE.url}/sitemap.xml`,
     host: new URL(SITE.url).host,

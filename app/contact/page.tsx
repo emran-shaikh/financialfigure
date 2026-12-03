@@ -1,12 +1,14 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import PageShell from "@/components/PageShell";
 import { pageMetadata } from "@/lib/metadata";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
-    "Contact Financial Figure with calculator feedback, data corrections, questions or suggestions. Send a message using our contact form.",
+    "Contact Financial Figure with calculator feedback, data corrections, questions or suggestions. Send a message using our contact form or email us directly.",
   path: "/contact",
 });
 
@@ -18,11 +20,19 @@ export default function ContactPage() {
       intro={
         <p>
           Found a number that looks wrong, or a calculator you would like us to build? Send us a
-          message with the form below. We read every one.
+          message with the form below or email{" "}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a> directly. We read every message.
         </p>
       }
     >
       <ContactForm />
+
+      <h2>Direct email</h2>
+      <p>
+        You can reach us directly at{" "}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a> for calculator feedback, editorial
+        corrections, or advertising inquiries.
+      </p>
 
       <h2>Reporting a data error</h2>
       <p>
@@ -35,7 +45,7 @@ export default function ContactPage() {
       <h2>Privacy requests</h2>
       <p>
         For questions about what the site collects — and how to opt out of personalized advertising —
-        see the <a href="/privacy-policy">privacy policy</a>.
+        see the <Link href="/privacy-policy">privacy policy</Link>.
       </p>
     </PageShell>
   );
