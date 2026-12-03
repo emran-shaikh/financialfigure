@@ -93,6 +93,59 @@ export default function HomePage() {
         </p>
       </section>
 
+      {/* US Guides & Data Studies */}
+      <section aria-labelledby="guides-heading" className="mt-14">
+        <h2 id="guides-heading" className="text-2xl font-semibold text-slate-900">
+          2026 &amp; 2027 US tax &amp; home guides
+        </h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <li>
+            <Link
+              href="/2027-tax-brackets"
+              className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition-shadow hover:border-teal-700 hover:shadow-sm"
+            >
+              <span className="font-semibold text-teal-900">2027 IRS Tax Brackets</span>
+              <span className="mt-2 text-sm text-slate-600">
+                Standard deductions ($16,600 / $33,200), $192,300 Social Security cap &amp; 2026 vs 2027 paycheck impact.
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/100k-salary-after-tax"
+              className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition-shadow hover:border-teal-700 hover:shadow-sm"
+            >
+              <span className="font-semibold text-teal-900">$100k After Taxes by State</span>
+              <span className="mt-2 text-sm text-slate-600">
+                50-state + DC take-home pay ranking for 2026 and 2027, including state payroll taxes.
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/states-with-no-income-tax"
+              className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition-shadow hover:border-teal-700 hover:shadow-sm"
+            >
+              <span className="font-semibold text-teal-900">9 States With No Income Tax</span>
+              <span className="mt-2 text-sm text-slate-600">
+                Compare take-home pay in AK, FL, NV, NH, SD, TN, TX, WA, and WY at $75k–$150k.
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/home-affordability-by-salary"
+              className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition-shadow hover:border-teal-700 hover:shadow-sm"
+            >
+              <span className="font-semibold text-teal-900">House Affordability by Salary</span>
+              <span className="mt-2 text-sm text-slate-600">
+                Maximum home price on $60k to $250k income using the 28/36 DTI rule and 15 vs 30-year loans.
+              </span>
+            </Link>
+          </li>
+        </ul>
+      </section>
+
       {/* How our calculators work */}
       <section aria-labelledby="how-heading" className="mt-14 rounded-2xl border border-slate-200 bg-white p-6 sm:p-10">
         <h2 id="how-heading" className="text-2xl font-semibold text-slate-900">

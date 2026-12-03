@@ -22,6 +22,9 @@ type Entry = {
 const CORE_PAGES: Entry[] = [
   { path: "/", priority: 1.0, changeFrequency: "weekly", lastModified: TAX_DATA_UPDATED },
   { path: "/2027-tax-brackets", priority: 0.9, changeFrequency: "weekly", lastModified: TAX_DATA_UPDATED },
+  { path: "/100k-salary-after-tax", priority: 0.9, changeFrequency: "weekly", lastModified: TAX_DATA_UPDATED },
+  { path: "/states-with-no-income-tax", priority: 0.9, changeFrequency: "weekly", lastModified: TAX_DATA_UPDATED },
+  { path: "/home-affordability-by-salary", priority: 0.9, changeFrequency: "weekly", lastModified: TAX_DATA_UPDATED },
   { path: "/mortgages", priority: 0.9, changeFrequency: "weekly", lastModified: HUB_UPDATED },
   { path: "/calculators", priority: 0.9, changeFrequency: "weekly", lastModified: HUB_UPDATED },
   { path: "/salary-after-tax", priority: 0.9, changeFrequency: "weekly", lastModified: TAX_DATA_UPDATED },

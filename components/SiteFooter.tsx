@@ -62,6 +62,42 @@ export default function SiteFooter() {
               </Link>
             </li>
           </ul>
+
+          <h2 className="mt-6 text-sm font-semibold text-slate-900">Guides &amp; Studies</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            <li>
+              <Link
+                className="text-slate-600 underline-offset-2 hover:text-teal-800 hover:underline"
+                href="/2027-tax-brackets"
+              >
+                2027 Tax Brackets
+              </Link>
+            </li>
+            <li>
+              <Link
+                className="text-slate-600 underline-offset-2 hover:text-teal-800 hover:underline"
+                href="/100k-salary-after-tax"
+              >
+                $100k After Taxes
+              </Link>
+            </li>
+            <li>
+              <Link
+                className="text-slate-600 underline-offset-2 hover:text-teal-800 hover:underline"
+                href="/states-with-no-income-tax"
+              >
+                No-Income-Tax States
+              </Link>
+            </li>
+            <li>
+              <Link
+                className="text-slate-600 underline-offset-2 hover:text-teal-800 hover:underline"
+                href="/home-affordability-by-salary"
+              >
+                Home Affordability Guide
+              </Link>
+            </li>
+          </ul>
         </nav>
 
         <nav aria-label="Calculators" className="sm:col-span-2 lg:col-span-2">

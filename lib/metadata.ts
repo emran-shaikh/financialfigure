@@ -17,9 +17,10 @@ export function calculatorMetadata(slug: string): Metadata {
   const meta = getCalculator(slug);
   if (!meta) throw new Error(`Unknown calculator slug: ${slug}`);
   const url = absoluteUrl(`/${meta.slug}`);
+  const pageTitle = meta.seoTitle ?? meta.title;
 
   return {
-    title: meta.title,
+    title: pageTitle,
     description: meta.description,
     alternates: { canonical: `/${meta.slug}` },
     openGraph: {
@@ -27,13 +28,13 @@ export function calculatorMetadata(slug: string): Metadata {
       url,
       siteName: SITE.name,
       locale: SITE.locale,
-      title: `${meta.title} | ${SITE.name}`,
+      title: `${pageTitle} | ${SITE.name}`,
       description: meta.description,
       images: [SOCIAL_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${meta.title} | ${SITE.name}`,
+      title: `${pageTitle} | ${SITE.name}`,
       description: meta.description,
       images: [SOCIAL_IMAGE.url],
     },

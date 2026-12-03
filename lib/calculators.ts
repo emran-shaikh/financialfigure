@@ -46,8 +46,10 @@ export const CATEGORIES: Category[] = [
 export interface CalculatorMeta {
   /** URL path without a leading slash. */
   slug: string;
-  /** Full title used for the H1 and the <title> tag. */
+  /** Full title used for the H1. */
   title: string;
+  /** Optional high-CTR SEO <title> override (keeps H1 concise while adding year/intent to SERPs). */
+  seoTitle?: string;
   /** Short label for navigation and cards. */
   navTitle: string;
   /** Unique meta description (kept under ~155 characters). */
@@ -64,6 +66,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "mortgage-calculator",
     title: "Mortgage Calculator",
+    seoTitle: "Mortgage Calculator 2026 — Payment, Taxes & PMI",
     navTitle: "Mortgage calculator",
     description:
       "Estimate your monthly mortgage payment including principal, interest, property tax, insurance, PMI and HOA, plus the total interest over the life of the loan.",
@@ -78,6 +81,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "mortgage-affordability-calculator",
     title: "How Much House Can I Afford?",
+    seoTitle: "How Much House Can I Afford? (2026 28/36 Rule)",
     navTitle: "Home affordability",
     description:
       "Work out how much house you can afford from your income, debts and down payment using the 28/36 debt-to-income rule and lender limits.",
@@ -88,6 +92,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "amortization-schedule",
     title: "Amortization Schedule Calculator",
+    seoTitle: "Mortgage Amortization Schedule Calculator (CSV)",
     navTitle: "Amortization schedule",
     description:
       "See a full month-by-month mortgage amortization schedule, add extra payments, and download the table as a CSV file.",
@@ -97,6 +102,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "refinance-break-even-calculator",
     title: "Refinance Break-Even Calculator",
+    seoTitle: "Mortgage Refinance Break-Even Calculator 2026",
     navTitle: "Refinance break-even",
     description:
       "Find out how long it takes for a mortgage refinance to pay for itself, and how much interest you save over the new loan term.",
@@ -106,6 +112,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "rent-vs-buy-calculator",
     title: "Rent vs Buy Calculator",
+    seoTitle: "Rent vs Buy Calculator — Compare Home Costs",
     navTitle: "Rent vs buy",
     description:
       "Compare the true cost of renting and buying a home over any number of years, including closing costs, maintenance, taxes and appreciation.",
@@ -119,9 +126,10 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "salary-after-tax",
     title: "Paycheck Calculator by State",
+    seoTitle: "Paycheck Calculator by State (2026 & 2027)",
     navTitle: "Paycheck by state",
     description:
-      "Calculate your take-home pay in all 50 states and Washington DC, including 2026 federal tax, Social Security, Medicare and state income tax.",
+      "Calculate your take-home pay in all 50 states and Washington DC, including 2026 & 2027 federal tax, Social Security, Medicare and state income tax.",
     category: "paycheck",
     featured: true,
     dataDriven: true,
@@ -134,6 +142,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "hourly-to-salary-calculator",
     title: "Hourly to Salary Calculator",
+    seoTitle: "Hourly to Salary Calculator — Wage Converter",
     navTitle: "Hourly to salary",
     description:
       "Convert an hourly wage to an annual salary, weekly pay and monthly pay — or turn a salary back into an hourly rate, with overtime examples.",
@@ -144,6 +153,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "self-employment-tax-calculator",
     title: "Self-Employment Tax Calculator",
+    seoTitle: "Self-Employment Tax Calculator 2026 (1099)",
     navTitle: "Self-employment tax",
     description:
       "Estimate self-employment tax (Social Security and Medicare) plus federal income tax and quarterly payments for freelancers and 1099 workers.",
@@ -155,6 +165,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "bonus-tax-calculator",
     title: "Bonus Tax Calculator",
+    seoTitle: "Bonus Tax Calculator 2026 (22% vs Aggregate)",
     navTitle: "Bonus tax",
     description:
       "See how much of your bonus you keep using the IRS flat 22% supplemental wage method, and compare it with the aggregate method.",
@@ -165,6 +176,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "auto-loan-calculator",
     title: "Auto Loan Calculator",
+    seoTitle: "Auto Loan Calculator — Monthly Car Payment",
     navTitle: "Auto loan",
     description:
       "Calculate your monthly car payment with sales tax, trade-in value, dealer fees, down payment and the total cost of the loan.",
@@ -179,6 +191,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "student-loan-payoff-calculator",
     title: "Student Loan Payoff Calculator",
+    seoTitle: "Student Loan Payoff Calculator & Extra Pay",
     navTitle: "Student loan payoff",
     description:
       "Work out your monthly student loan payment, total interest and payoff date — and see how extra payments shorten the term.",
@@ -188,6 +201,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "credit-card-payoff-calculator",
     title: "Credit Card Payoff Calculator",
+    seoTitle: "Credit Card Payoff & Interest Calculator",
     navTitle: "Credit card payoff",
     description:
       "Find out how long it takes to clear a credit card balance and how much interest you pay at your current or a fixed monthly payment.",
@@ -197,6 +211,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "debt-snowball-calculator",
     title: "Debt Snowball vs Avalanche Calculator",
+    seoTitle: "Debt Snowball vs Avalanche Payoff Calculator",
     navTitle: "Debt snowball vs avalanche",
     description:
       "Compare the debt snowball and debt avalanche payoff methods side by side and see which clears your balances faster for less interest.",
@@ -211,6 +226,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "compound-interest-calculator",
     title: "Compound Interest Calculator",
+    seoTitle: "Compound Interest Calculator (Monthly & APY)",
     navTitle: "Compound interest",
     description:
       "See how savings and investments grow with compound interest, with optional monthly contributions and any compounding frequency.",
@@ -221,6 +237,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "401k-calculator",
     title: "401(k) Growth Calculator",
+    seoTitle: "401(k) Calculator 2026 & 2027 (IRS Limits)",
     navTitle: "401(k) growth",
     description:
       "Project your 401(k) balance at retirement with employer matching, annual contribution increases and expected market returns.",
@@ -236,6 +253,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "roth-vs-traditional-ira-calculator",
     title: "Roth vs Traditional IRA Calculator",
+    seoTitle: "Roth vs Traditional IRA Calculator (2026)",
     navTitle: "Roth vs traditional IRA",
     description:
       "Compare a Roth IRA and a traditional IRA side by side to see which leaves you with more after-tax money at retirement.",
@@ -246,6 +264,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "investments-vs-inflation-calculator",
     title: "Inflation Calculator",
+    seoTitle: "US Inflation & Purchasing Power Calculator",
     navTitle: "Inflation",
     description:
       "See what inflation does to the buying power of your money over time, and how much your investments must earn just to keep pace.",
@@ -255,6 +274,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "cagr-calculator",
     title: "CAGR Calculator",
+    seoTitle: "CAGR Calculator — Annualized Growth Rate",
     navTitle: "CAGR",
     description:
       "Calculate the compound annual growth rate of an investment from its starting value, ending value and holding period.",
@@ -268,6 +288,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "roi-calculator",
     title: "ROI Calculator",
+    seoTitle: "ROI Calculator — Return & Annualized Profit",
     navTitle: "ROI",
     description:
       "Calculate return on investment, annualized return and profit for any investment, including the effect of holding period.",

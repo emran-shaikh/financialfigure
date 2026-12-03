@@ -84,7 +84,9 @@ export default function MortgagesPage() {
       </ul>
       <p>
         The <Link href="/mortgage-affordability-calculator">how much house can I afford calculator</Link> applies these
-        thresholds to your income, monthly debts, and down payment to determine your safe budget and loan ceiling.
+        thresholds to your income, monthly debts, and down payment to determine your safe budget and loan ceiling. You
+        can also browse pre-calculated examples in our{" "}
+        <Link href="/home-affordability-by-salary">home affordability by salary ($60k–$250k) guide</Link>.
       </p>
 
       <h2>Amortization and the power of extra payments</h2>

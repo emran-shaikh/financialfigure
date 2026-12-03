@@ -67,10 +67,13 @@ export default function SalaryAfterTaxIndex() {
         tax is calculated, and a few states add city or county income taxes on top.
       </p>
       <p>
-        Our{" "}
-        <Link href="/methodology">methodology page</Link> explains exactly which figures we use, where
-        they come from and what the calculator leaves out. If you are self-employed rather than a
-        W-2 employee, start with the{" "}
+        Our <Link href="/methodology">methodology page</Link> explains exactly which figures we use,
+        where they come from and what the calculator leaves out. Compare all 50 states on a
+        $100,000 salary in our{" "}
+        <Link href="/100k-salary-after-tax">50-state $100k after-tax study</Link>, view{" "}
+        <Link href="/states-with-no-income-tax">all 9 states with no income tax</Link>, or check{" "}
+        <Link href="/2027-tax-brackets">2027 IRS tax brackets</Link>. If you are self-employed rather
+        than a W-2 employee, start with the{" "}
         <Link href="/self-employment-tax-calculator">self-employment tax calculator</Link> instead. For
         an hourly rate, use the{" "}
         <Link href="/hourly-to-salary-calculator">hourly to salary calculator</Link>.
