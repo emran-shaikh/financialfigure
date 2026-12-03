@@ -45,9 +45,12 @@ test.describe("smoke", () => {
     await page.goto("/mortgage-calculator");
 
     const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
-    const breadcrumb = scripts
-      .map((script) => JSON.parse(script) as { "@type"?: string; itemListElement?: { item: string }[] })
-      .find((schema) => schema["@type"] === "BreadcrumbList");
+    type CrumbGraph = { "@type"?: string; itemListElement?: { item: string }[]; "@graph"?: CrumbGraph[] };
+    const nodes = scripts.flatMap((script) => {
+      const parsed = JSON.parse(script) as CrumbGraph;
+      return parsed["@graph"] ? parsed["@graph"] : [parsed];
+    });
+    const breadcrumb = nodes.find((schema) => schema["@type"] === "BreadcrumbList");
 
     expect(breadcrumb?.itemListElement?.length).toBeGreaterThan(0);
     expect(
@@ -77,14 +80,14 @@ test.describe("smoke", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/salary-after-tax/california");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/California/i);
-    await expect(page).toHaveTitle("California Paycheck Calculator | Financial Figure");
+    await expect(page).toHaveTitle("California Paycheck Calculator 2026: Take-Home Pay After Taxes | Financial Figure");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       "https://www.financialfigure.com/salary-after-tax/california",
     );
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
       "content",
-      "California Paycheck Calculator | Financial Figure",
+      "California Paycheck Calculator 2026: Take-Home Pay After Taxes | Financial Figure",
     );
     await expect(page.getByLabel("Open quick calculator")).toBeVisible();
     await page.getByLabel("Open quick calculator").click();

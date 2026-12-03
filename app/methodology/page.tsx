@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Methodology",
   description:
-    "The data sources, update schedule, formulas and limitations behind every calculator on this site — so you can check our numbers against primary sources.",
+    "The primary IRS, SSA, and state data sources, formulas, update schedule, and changelog behind every calculator on Financial Figure.",
   path: "/methodology",
 });
 
@@ -15,146 +15,230 @@ export default function MethodologyPage() {
   return (
     <PageShell
       title="Methodology"
-      updated="2026-11-12"
+      updated="2026-12-03"
       crumbs={[{ href: "/methodology", label: "Methodology" }]}
       intro={
         <p>
-          This page explains where the numbers come from, how often they are updated, and what the
-          calculators deliberately leave out. It is meant to be read together with the{" "}
-          <Link href="/disclaimer">disclaimer</Link>: the figures here are traceable, but they are
-          still estimates.
+          This page explains where our numbers come from, the exact formulas each calculator runs,
+          how often data is updated, and what the models leave out. Read this alongside our{" "}
+          <Link href="/disclaimer">disclaimer</Link>: every parameter is traced to primary sources,
+          but results remain educational estimates.
         </p>
       }
     >
       <h2>Principles</h2>
       <ol>
         <li>
-          <strong>Every number has a source.</strong> Tax and rate data lives in dedicated files that
-          carry the source and the date we last reviewed them. We do not invent figures.
+          <strong>Every number has a primary source.</strong> Tax and rate data lives in dedicated
+          data modules carrying official URLs and review dates.
         </li>
         <li>
-          <strong>Formulas are published.</strong> Each calculator uses the standard textbook or
-          statutory formula for its problem, shown on the page.
+          <strong>Formulas are published.</strong> Each calculator uses standard textbook or
+          statutory equations printed directly on the page.
         </li>
         <li>
-          <strong>Logic is separate from the interface.</strong> The maths lives in tested modules, so
-          a design change cannot alter an answer.
+          <strong>Logic is separate from the interface.</strong> Calculation math lives in pure,
+          unit-tested TypeScript modules (180+ automated checks) so UI edits cannot skew answers.
         </li>
         <li>
-          <strong>What we cannot verify is flagged, not guessed.</strong> Where a figure is
-          best-effort, it is marked in the code and listed in DATA_REVIEW.md.
+          <strong>What cannot be verified is flagged, not guessed.</strong> Unconfirmed figures are
+          labeled clearly rather than fabricated.
         </li>
       </ol>
 
-      <h2>Data sources</h2>
+      <h2>Primary data sources (2026 &amp; 2027)</h2>
       <p>
-        The tax calculators use the figures below. Where a figure changes for a new tax year, only the
-        relevant data file is edited — the formulas stay the same.
+        Tax calculators read dated parameter tables for each tax year. When the IRS, SSA, or a state
+        agency publishes new thresholds, only the data module changes — the calculation formulas
+        stay identical.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Data</th>
-            <th>Primary source</th>
-            <th>File</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>2026 federal income tax brackets, standard deduction and rates</td>
-            <td>
-              IRS Revenue Procedure 2025-32 (annual inflation adjustments) and IRS news release
-              IR-2025-103
-            </td>
-            <td>lib/tax/federal2026.ts</td>
-          </tr>
-          <tr>
-            <td>Social Security wage base and Medicare rates</td>
-            <td>Social Security Administration 2026 fact sheet (COLA and contribution base)</td>
-            <td>lib/tax/federal2026.ts</td>
-          </tr>
-          <tr>
-            <td>State income tax brackets and standard deductions, 51 jurisdictions</td>
-            <td>
-              Tax Foundation, &ldquo;State Individual Income Tax Rates and Brackets&rdquo;; state
-              revenue department publications for recent changes
-            </td>
-            <td>lib/tax/states2026.ts</td>
-          </tr>
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Primary source</th>
+              <th>Last reviewed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026 federal tax brackets &amp; standard deduction</td>
+              <td>
+                <a
+                  href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  IRS Rev. Proc. 2025-32 / IR-2025-103
+                </a>
+              </td>
+              <td>2026-11-12</td>
+            </tr>
+            <tr>
+              <td>2027 federal tax brackets &amp; standard deduction</td>
+              <td>
+                <a
+                  href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  IRS Rev. Proc. 2026-35 / IR-2026-133
+                </a>
+              </td>
+              <td>2026-12-03</td>
+            </tr>
+            <tr>
+              <td>2026 &amp; 2027 Social Security wage base ($184,500 / $192,300)</td>
+              <td>
+                <a
+                  href="https://www.ssa.gov/oact/cola/cbb.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  SSA Contribution and Benefit Base
+                </a>{" "}
+                &amp;{" "}
+                <a
+                  href="https://www.irs.gov/taxtopics/tc751"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  IRS Topic No. 751
+                </a>
+              </td>
+              <td>2026-12-03</td>
+            </tr>
+            <tr>
+              <td>2026 retirement plan limits (401(k) &amp; IRA)</td>
+              <td>
+                <a
+                  href="https://www.irs.gov/pub/irs-drop/n-25-67.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  IRS Notice 2025-67 / IR-2025-111
+                </a>{" "}
+                (see also{" "}
+                <Link href="/2027-tax-brackets">2027 Notice 2026-66 limits</Link>)
+              </td>
+              <td>2026-12-03</td>
+            </tr>
+            <tr>
+              <td>State income tax brackets &amp; deductions (51 jurisdictions)</td>
+              <td>
+                <a
+                  href="https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Tax Foundation 2026 State Tables
+                </a>{" "}
+                &amp; state revenue agencies (e.g.{" "}
+                <a
+                  href="https://www.ftb.ca.gov/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  CA FTB
+                </a>
+                ,{" "}
+                <a
+                  href="https://www.mass.gov/info-details/pfml-employer-and-employee-contribution-rates"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Mass.gov
+                </a>
+                )
+              </td>
+              <td>2026-12-03</td>
+            </tr>
+            <tr>
+              <td>Employee state payroll taxes (SDI, PFML, WA Cares)</td>
+              <td>
+                Official state agencies: CA EDD, WA Paid Leave &amp; WA Cares, MA DFML, NY PFL, NJ
+                MyLeaveBenefits, CT Paid Leave, Paid Leave OR, CO FAMLI, MN Paid Leave, ME PFML, DE
+                Paid Leave, RI DLT
+              </td>
+              <td>2026-12-03</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p>
-        Loan, mortgage and investment calculators use closed-form formulas rather than external data.
-        Their only inputs are the numbers you type, the rate you enter and the time period you choose.
+        Loan, mortgage, and investment calculators use closed-form financial math rather than external
+        government schedules — their inputs come strictly from the rates and terms you enter.
       </p>
 
-      <h2>How tax is calculated</h2>
-      <p>
-        Federal and state income tax are calculated by applying each marginal rate only to the slice of
-        taxable income that falls inside its bracket — the same way the IRS rate schedules work — not
-        by multiplying your whole income by your top rate. Payroll tax (Social Security and Medicare)
-        is applied to gross wages, with Social Security capped at the annual wage base and the
-        additional 0.9% Medicare rate applied above the statutory threshold. Pre-tax deductions such as
-        a traditional 401(k) reduce income tax but not Social Security or Medicare.
-      </p>
-
-      <h2>Update schedule</h2>
+      <h2>Core formulas</h2>
       <ul>
         <li>
-          <strong>Federal figures</strong> are usually published by the IRS in October or November for
-          the following tax year, and by the Social Security Administration around the same time. We
-          aim to update within a few weeks of publication.
+          <strong>Paycheck &amp; income tax:</strong> Applies marginal bracket slices progressively to
+          taxable income (gross pay minus pre-tax deductions and standard deduction/exemption).
+          FICA and state payroll taxes apply to gross wages up to each program&apos;s statutory wage
+          cap.
         </li>
         <li>
-          <strong>State figures</strong> change on each state&apos;s own timetable — some on 1 January,
-          some when the legislature meets. We review all 51 jurisdictions at the start of each tax
-          year and whenever a state publishes a change.
+          <strong>Amortized loans (mortgage, auto, student loan):</strong>{" "}
+          <code>M = P · r / (1 − (1 + r)^−n)</code>, where <code>P</code> is principal,{" "}
+          <code>r</code> is monthly interest rate, and <code>n</code> is total months.
         </li>
         <li>
-          <strong>Rate and loan data</strong> is not fixed and is entered by you, so it does not go
-          stale in the same way. The formulas do not need annual updates.
+          <strong>Compound interest &amp; retirement:</strong> Periodic compounding across monthly or
+          annual contribution schedules capped at IRS deferral ceilings where applicable.
         </li>
       </ul>
 
       <h2>Assumptions and limitations</h2>
       <p>
-        The calculators model a defined set of inputs. They do not attempt to reproduce a complete tax
-        return or a lender&apos;s underwriting, and the following are outside their scope:
+        Our calculators model standard scenarios and do not replace a complete tax return or lender
+        underwriting:
       </p>
       <ul>
         <li>
-          Tax credits (including the child tax credit and earned income tax credit), itemised
-          deductions, the alternative minimum tax and the qualified business income deduction.
+          Tax credits (Child Tax Credit, EITC), itemized deductions, AMT, and QBI deductions are
+          excluded.
         </li>
         <li>
-          Local and city income taxes, which exist in several states and are noted on the relevant
-          state page where significant.
+          Local city/county income taxes are excluded from automatic deduction unless noted on the
+          state page.
         </li>
         <li>
-          Filing-status eligibility rules, residency and part-year rules, and state-specific
-          reciprocity agreements.
+          Head-of-household state brackets fall back to single schedules where the cited summary
+          table did not publish separate HoH widths.
         </li>
         <li>
-          Loan features such as variable rates, origination fees, prepayment penalties and escrow
-          adjustments.
-        </li>
-        <li>
-          Market variability: investment projections use a constant assumed return, which real markets
-          do not provide.
+          Investment projections assume a constant average return rather than market volatility.
         </li>
       </ul>
-      <p>
-        Head-of-household state brackets are not modelled where a state publishes them separately and
-        they were unavailable from the cited source; those cases are flagged for review rather than
-        estimated. The project&apos;s DATA_REVIEW.md file lists the figures we want a human to confirm
-        before launch.
-      </p>
+
+      <h2>Changelog</h2>
+      <ul>
+        <li>
+          <strong>2026-12-03:</strong> Fixed state payroll percentage scaling (Washington WA Cares
+          0.58% + added WA PFML 0.807% up to $184,500; Massachusetts PFML 0.46% up to $184,500).
+          Updated California 2026 FTB Schedule X/Y brackets, $5,900/$11,800 standard deduction, and
+          1.3% CA SDI. Added verified 2026 employee PFML/SDI/TDI deductions for NY, NJ, CT, OR, CO,
+          MN, ME, DE, and RI. Added 2027 IRS/SSA federal engine and{" "}
+          <Link href="/2027-tax-brackets">2027 Tax Brackets Guide</Link>.
+        </li>
+        <li>
+          <strong>2026-11-24:</strong> Launched{" "}
+          <Link href="/mortgages">Mortgage &amp; Home Calculators hub</Link>, state-to-state
+          take-home pay comparisons, and embeddable calculator widgets.
+        </li>
+        <li>
+          <strong>2026-11-12:</strong> Initial launch with 19 US finance calculators and 51 state
+          paycheck pages for tax year 2026.
+        </li>
+      </ul>
 
       <h2>Corrections</h2>
       <p>
-        If a figure looks wrong, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the page
-        and the number. When we can verify a source, we fix it and update the reviewed date. When we
-        cannot, we add it to the review list instead of changing the number.
+        If a figure looks wrong, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the
+        page URL and an official source. We verify against primary agencies and log every data
+        change here.
       </p>
     </PageShell>
   );

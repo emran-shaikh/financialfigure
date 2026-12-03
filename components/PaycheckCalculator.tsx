@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { calculatePaycheck } from "@/lib/tax/paycheck";
+import { calculatePaycheck, defaultTaxYear, type TaxYear } from "@/lib/tax/paycheck";
 import { STATES_2026, getState } from "@/lib/tax/states2026";
 import type { Filing } from "@/lib/tax/federal2026";
 
@@ -14,18 +14,36 @@ const FREQ = [
 ];
 const inputCls = "mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 outline-none focus:ring-2 focus:ring-teal-700";
 
-export default function PaycheckCalculator({ initialState = "texas", initialSalary = 75000 }: { initialState?: string; initialSalary?: number }) {
+export default function PaycheckCalculator({
+  initialState = "texas",
+  initialSalary = 75000,
+  initialYear,
+}: {
+  initialState?: string;
+  initialSalary?: number;
+  initialYear?: TaxYear;
+}) {
   const [salary, setSalary] = useState(initialSalary);
   const [stateSlug, setStateSlug] = useState(initialState);
   const [filing, setFiling] = useState<Filing>("single");
   const [periods, setPeriods] = useState(26);
   const [preTax, setPreTax] = useState(0);
+  const [taxYear, setTaxYear] = useState<TaxYear>(() => initialYear ?? defaultTaxYear());
 
   const state = getState(stateSlug)!;
   const r = useMemo(
-    () => calculatePaycheck({ grossAnnual: salary, filing, preTaxAnnual: preTax, periodsPerYear: periods, state }),
-    [salary, filing, preTax, periods, state]
+    () =>
+      calculatePaycheck({
+        grossAnnual: salary,
+        filing,
+        preTaxAnnual: preTax,
+        periodsPerYear: periods,
+        state,
+        taxYear,
+      }),
+    [salary, filing, preTax, periods, state, taxYear],
   );
+
   const rows: [string, number][] = [
     ["Gross pay", r.gross],
     ["Pre-tax deductions", -r.preTax],
@@ -33,7 +51,7 @@ export default function PaycheckCalculator({ initialState = "texas", initialSala
     ["Social Security", -r.socialSecurity],
     ["Medicare", -r.medicare],
     [`${state.name} income tax`, -r.stateIncomeTax],
-    ...(state.payroll ? ([[state.payroll.label, -r.statePayroll]] as [string, number][]) : []),
+    ...r.statePayrollItems.map((item) => [item.label, -item.amount] as [string, number]),
   ];
 
   return (
@@ -58,20 +76,31 @@ export default function PaycheckCalculator({ initialState = "texas", initialSala
             {FREQ.map((f) => <option key={f.n} value={f.n}>{f.label}</option>)}
           </select>
         </label>
-        <label className="block text-sm font-medium text-slate-700 sm:col-span-2">Pre-tax contributions per year (401(k), HSA)
+        <label className="block text-sm font-medium text-slate-700">Pre-tax contributions per year (401(k), HSA)
           <input type="number" inputMode="decimal" min={0} step={500} value={preTax}
             onChange={(e) => setPreTax(parseFloat(e.target.value) || 0)} className={inputCls} />
         </label>
+        <label className="block text-sm font-medium text-slate-700">Tax year
+          <select value={taxYear} onChange={(e) => setTaxYear(Number(e.target.value) as TaxYear)} className={inputCls}>
+            <option value={2026}>2026 (Current)</option>
+            <option value={2027}>2027 (Preview — IRS &amp; SSA federal)</option>
+          </select>
+        </label>
+        {taxYear === 2027 && (
+          <p className="rounded-md border border-teal-200 bg-teal-50 p-3 text-xs text-teal-900 sm:col-span-2">
+            <strong>2027 preview:</strong> Uses verified 2027 IRS federal brackets, standard deduction (Rev. Proc. 2026-35), and $192,300 Social Security wage base. State income tax brackets remain on 2026 schedules until each state confirms 2027 inflation adjustments (CA SDI, WA PFML/Cares, and MA PFML reflect published 2027 rates).
+          </p>
+        )}
         {state.note && <p className="rounded-md bg-amber-50 p-3 text-sm text-amber-900 sm:col-span-2">{state.note}</p>}
       </div>
 
       <aside aria-live="polite" className="rounded-lg bg-teal-900 p-6 text-white">
-        <p className="text-sm text-teal-100">Take-home pay per paycheck</p>
+        <p className="text-sm text-teal-100">Take-home pay per paycheck ({taxYear})</p>
         <p className="mt-1 text-4xl font-semibold tabular-nums">{usd(r.perPeriodNet, 2)}</p>
         <p className="mt-1 text-sm text-teal-100">{usd(r.net)} per year, {usd(r.net / 12)} per month</p>
         <dl className="mt-5 space-y-2 text-sm">
           {rows.map(([k, v]) => (
-            <div key={k} className="flex justify-between"><dt className="text-teal-100">{k}</dt><dd className="tabular-nums">{usd(v)}</dd></div>
+            <div key={k} className="flex justify-between gap-3"><dt className="text-teal-100">{k}</dt><dd className="shrink-0 tabular-nums">{usd(v)}</dd></div>
           ))}
           <div className="flex justify-between border-t border-teal-700 pt-2 font-medium"><dt>Net pay</dt><dd className="tabular-nums">{usd(r.net)}</dd></div>
         </dl>

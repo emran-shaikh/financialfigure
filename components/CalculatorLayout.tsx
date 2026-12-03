@@ -74,24 +74,18 @@ export default function CalculatorLayout({
           </h1>
 
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
-              <svg className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
-                <path
-                  fillRule="evenodd"
-                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              Editorial Verified
-            </span>
-            <span>·</span>
-            {meta.dataDriven && updated ? (
+            {meta.dataDriven ? (
               <span>
-                Updated <time dateTime={updated}>{updated}</time> (2026 tax year)
+                Data reviewed{" "}
+                <time dateTime={updated || "2026-12-03"}>{updated || "2026-12-03"}</time>
               </span>
             ) : (
-              <span>2026 standard formula model</span>
+              <span>Standard financial formula</span>
             )}
+            <span>·</span>
+            <Link href="/methodology" className="text-teal-800 underline underline-offset-2">
+              Sources &amp; methodology
+            </Link>
           </div>
         </div>
 

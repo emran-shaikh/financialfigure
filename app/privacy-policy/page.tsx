@@ -72,7 +72,7 @@ export default function PrivacyPolicyPage() {
         European Economic Area, the United Kingdom and Switzerland, we use a Google-certified consent
         management platform to collect your choices before any advertising cookie is set.
       </p>
-      <p>You can control or opt out of personalised advertising at any time:</p>
+      <p>You can control or opt out of personalized advertising at any time:</p>
       <ul>
         <li>
           Google My Ad Center —{" "}
@@ -83,7 +83,7 @@ export default function PrivacyPolicyPage() {
           >
             myadcenter.google.com
           </a>{" "}
-          lets you turn off personalised ads from Google.
+          lets you turn off personalized ads from Google.
         </li>
         <li>
           <a
@@ -159,7 +159,7 @@ export default function PrivacyPolicyPage() {
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
       </p>
       <p>
-        We honour Global Privacy Control (GPC) signals where required by law. If your browser sends a
+        We honor Global Privacy Control (GPC) signals where required by law. If your browser sends a
         GPC signal, we treat it as a request to limit the use of your data for advertising.
       </p>
 

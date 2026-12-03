@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     q: "How does the employer match work in this calculator?",
-    a: "The employer match is modelled as a percentage of your own contribution, capped at a share of your salary. A common design is a 50% match on contributions up to 6% of salary: if you defer 10%, the employer matches only the first 6%, so the match is 6% × 50% = 3% of your salary. Deferring less than the cap reduces the match proportionally, and nothing is matched beyond the cap.",
+    a: "The employer match is modeled as a percentage of your own contribution, capped at a share of your salary. A common design is a 50% match on contributions up to 6% of salary: if you defer 10%, the employer matches only the first 6%, so the match is 6% × 50% = 3% of your salary. Deferring less than the cap reduces the match proportionally, and nothing is matched beyond the cap.",
   },
   {
     q: "Why does my projection stop increasing my deferral above a point?",
@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: "Is the 401(k) projection tax-adjusted?",
-    a: "No. A traditional 401(k) defers tax: contributions reduce your taxable income now and withdrawals are taxed later, so the projected balance is a pre-tax figure. A Roth 401(k) works in reverse. To compare the tax treatment of deferring income now versus paying tax later, use the Roth vs traditional IRA calculator, which applies the same growth maths with taxes attached.",
+    a: "No. A traditional 401(k) defers tax: contributions reduce your taxable income now and withdrawals are taxed later, so the projected balance is a pre-tax figure. A Roth 401(k) works in reverse. To compare the tax treatment of deferring income now versus paying tax later, use the Roth vs traditional IRA calculator, which applies the same growth math with taxes attached.",
   },
 ];
 

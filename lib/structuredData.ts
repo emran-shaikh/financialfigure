@@ -79,14 +79,9 @@ export function calculatorSchema({
       isPartOf: { "@id": WEBSITE_ID },
       publisher: { "@id": ORGANIZATION_ID },
       author: { "@id": ORGANIZATION_ID },
-      reviewedBy: {
-        "@type": "Organization",
-        "@id": ORGANIZATION_ID,
-        name: `${SITE.name} Editorial Board`,
-      },
       breadcrumb: { "@id": `${url}#breadcrumb` },
       mainEntity: { "@id": `${url}#app` },
-      dateModified: "2026-11-24",
+      dateModified: "2026-12-03",
       audience: {
         "@type": "Audience",
         audienceType: "US Taxpayers, Homebuyers, Borrowers, and Savers",

@@ -70,9 +70,9 @@ was compiled. These are the figures to re-verify first:
 | State | Line | What is approximate | Status |
 | --- | --- | --- | --- |
 | Arkansas | ~line 95 | Brackets (2% / 3.9% above $4,600) and 2026 deduction ($2,470 / $4,940) | Verify |
-| California | ~line 129 | Full 9-bracket schedule (1%…13.3%) and standard deduction ($5,540 / $11,080) | Verify |
+| California | ~line 109 | Updated to 2026 FTB Schedule X/Y brackets & $5,900 / $11,800 deduction + 1.3% SDI (2027: 1.4%) | Verified |
 | Idaho | ~line 267 | Flat 5.3% from $0 and standard deduction ($16,100 / $32,200) | Verify |
-| Massachusetts | ~line 392 | 5% / 9% (millionaire surtax) and personal exemption ($4,400 / $8,800) | Verify |
+| Massachusetts | ~line 392 | Updated to 2026 Fair Share surtax threshold ($1,107,750) + 0.46% PFML up to SS wage base | Verified |
 | Vermont | ~line 746 | 4-bracket schedule (3.35%…8.75%) and standard deduction ($7,650 / $15,300) | Verify |
 
 Additional state notes recorded in the source file header:
@@ -88,16 +88,24 @@ Additional state notes recorded in the source file header:
 
 ## 5. State payroll add-ons
 
-File: `lib/tax/states2026.ts`
+File: `lib/tax/states2026.ts` (all rates stored in percent and divided by 100 in `lib/tax/paycheck.ts`)
 
-| State | Program | Rate used | Line | Status |
-| --- | --- | --- | --- | --- |
-| Massachusetts | Paid Family and Medical Leave (employee share) | 0.46% | ~line 399 | Verify |
-| Washington | WA Cares (long-term care, employee withholding) | 0.58% | ~line 777 | Verify |
+| State | Program | 2026 Rate & Cap | Status |
+| --- | --- | --- | --- |
+| California | State Disability Insurance (SDI) | 1.3% uncapped (2027: 1.4%) | Verified (edd.ca.gov) |
+| Colorado | FAMLI (employee) | 0.44% up to $184,500 | Verified (famli.colorado.gov) |
+| Connecticut | CT Paid Leave | 0.50% up to $184,500 | Verified (ctpaidleave.org) |
+| Delaware | DE Paid Leave (max employee) | 0.40% up to $184,500 | Verified (labor.delaware.gov) |
+| Maine | ME Paid Family & Medical Leave | 0.50% up to $184,500 | Verified (maine.gov/paidleave) |
+| Massachusetts | Paid Family & Medical Leave | 0.46% up to $184,500 (2027 cap: $192,300) | Verified (mass.gov) |
+| Minnesota | MN Paid Leave (employee) | 0.44% up to $184,500 | Verified (mn.gov/deed/paidleave) |
+| New Jersey | TDI + FLI | 0.19% + 0.23% up to $171,100 | Verified (nj.gov) |
+| New York | NY Paid Family Leave (PFL) | 0.432% up to $95,348.76 ($411.91 max) | Verified (paidfamilyleave.ny.gov) |
+| Oregon | Paid Leave Oregon (employee) | 0.60% up to $184,500 | Verified (paidleave.oregon.gov) |
+| Rhode Island | TDI / TCI | 1.10% up to $100,000 ($1,100 max) | Verified (dlt.ri.gov) |
+| Washington | WA Cares + WA PFML (employee) | 0.58% uncapped + 0.807159% up to $184,500 (2027 PFML: 0.8484% up to $192,300) | Verified (wacaresfund.wa.gov, paidleave.wa.gov) |
 
-These are the only two jurisdictions in the file that add a state payroll
-withholding on top of federal FICA, so confirm both rates and that no other
-state's new program is missing.
+2027 federal parameters (`lib/tax/federal2027.ts`) verified against IRS IR-2026-133 / Rev. Proc. 2026-35 and SSA 2027 wage base ($192,300).
 
 ## 6. Benchmark rates used in page content (not in the tax engine)
 

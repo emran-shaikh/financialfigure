@@ -270,7 +270,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     title: "ROI Calculator",
     navTitle: "ROI",
     description:
-      "Calculate return on investment, annualised return and profit for any investment, including the effect of holding period.",
+      "Calculate return on investment, annualized return and profit for any investment, including the effect of holding period.",
     category: "investing",
     related: [
       "cagr-calculator",

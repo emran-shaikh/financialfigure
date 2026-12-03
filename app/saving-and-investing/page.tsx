@@ -35,7 +35,7 @@ export default function SavingAndInvestingPage() {
         modest over five years and enormous over thirty, which is why the{" "}
         <Link href="/compound-interest-calculator">compound interest calculator</Link> and the{" "}
         <Link href="/401k-calculator">401(k) growth calculator</Link> put the contribution schedule
-        front and centre: the earlier the money goes in, the longer it compounds.
+        front and center: the earlier the money goes in, the longer it compounds.
       </p>
 
       <h2>Tax-advantaged accounts</h2>

@@ -41,9 +41,9 @@ export default function AboutPage() {
       <h2>How the calculators are built</h2>
       <p>
         Each calculator is a small, tested calculation module with a thin interface on top. That
-        separation matters for accuracy: the maths can be tested automatically, and the interface
+        separation matters for accuracy: the math can be tested automatically, and the interface
         cannot accidentally change the answer. The formulas are the standard published ones for each
-        problem — the amortisation formula for loans, the IRS rate schedules for income tax, and the
+        problem — the amortization formula for loans, the IRS rate schedules for income tax, and the
         statutory FICA rates for payroll tax.
       </p>
       <p>

@@ -20,7 +20,7 @@ export default function RoiCalculator() {
   const error = result.error;
 
   const rows: [string, string][] = [
-    ["Annualised return", pctValue(result.annualizedRoiPct, 2)],
+    ["Annualized return", pctValue(result.annualizedRoiPct, 2)],
     ["Absolute profit", usd(result.absoluteProfit)],
     ["Total cost basis", usd(result.totalCost)],
     ["Holding period", `${result.years} years`],
@@ -75,7 +75,7 @@ export default function RoiCalculator() {
           step={1}
           max={120}
           suffix="yrs"
-          hint="Annualised return is applied for periods of one year or more."
+          hint="Annualized return is applied for periods of one year or more."
         />
       </InputGroup>
 
@@ -88,7 +88,7 @@ export default function RoiCalculator() {
       <p className="text-sm text-slate-500">
         ROI measures profit against everything you put in, including costs. Comparing a{" "}
         {error ? "return" : pctValue(result.roiPct, 1)} total return over different time frames is
-        misleading, so the annualised figure converts it into an equivalent yearly rate.
+        misleading, so the annualized figure converts it into an equivalent yearly rate.
       </p>
     </CalculatorGrid>
   );

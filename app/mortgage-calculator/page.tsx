@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     q: "How is a monthly mortgage payment calculated?",
-    a: "The principal-and-interest part uses the standard amortisation formula M = P × r / (1 − (1 + r)^−n), where P is the loan amount, r is the monthly interest rate (annual rate ÷ 12) and n is the number of monthly payments. Property tax is the annual tax rate multiplied by the home price and divided by 12. Insurance is the annual premium divided by 12.",
+    a: "The principal-and-interest part uses the standard amortization formula M = P × r / (1 − (1 + r)^−n), where P is the loan amount, r is the monthly interest rate (annual rate ÷ 12) and n is the number of monthly payments. Property tax is the annual tax rate multiplied by the home price and divided by 12. Insurance is the annual premium divided by 12.",
   },
   {
     q: "How much does a $400,000 house cost per month at 6.5%?",
@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: "Why does a 15-year loan cost more each month but less overall?",
-    a: "A shorter term means fewer payments, so each payment must be larger to retire the same balance. Because the balance falls faster, far less interest accrues over the life of the loan. The amortisation schedule calculator shows the month-by-month difference.",
+    a: "A shorter term means fewer payments, so each payment must be larger to retire the same balance. Because the balance falls faster, far less interest accrues over the life of the loan. The amortization schedule calculator shows the month-by-month difference.",
   },
 ];
 
@@ -43,7 +43,7 @@ export default function MortgageCalculatorPage() {
         <>
           <h2>How the mortgage calculator works</h2>
           <p>
-            A mortgage is a fully amortising loan: every payment is the same size, but the mix of
+            A mortgage is a fully amortizing loan: every payment is the same size, but the mix of
             interest and principal changes over time. Early payments are mostly interest; later
             payments are mostly principal. This calculator applies that structure to your numbers and
             then adds the ongoing costs a lender rolls into escrow.
@@ -51,7 +51,7 @@ export default function MortgageCalculatorPage() {
 
           <h3>The principal and interest formula</h3>
           <p>
-            The monthly principal-and-interest payment is calculated with the standard amortisation
+            The monthly principal-and-interest payment is calculated with the standard amortization
             formula:
           </p>
           <p className="rounded-md bg-slate-100 p-3 font-mono text-sm">
@@ -93,8 +93,8 @@ export default function MortgageCalculatorPage() {
           <h3>What this calculator does not include</h3>
           <p>
             Closing costs, mortgage points, prepaid interest, flood or earthquake insurance, and any
-            changes in your escrow balance are not modelled. Rates move daily, so always confirm the
-            final numbers with your lender. For a month-by-month breakdown, use the amortisation
+            changes in your escrow balance are not modeled. Rates move daily, so always confirm the
+            final numbers with your lender. For a month-by-month breakdown, use the amortization
             schedule calculator.
           </p>
         </>

@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     q: "How is the break-even point calculated?",
-    a: "Divide the total closing costs by the monthly saving, then round up to a whole number of months. The calculator first works out the current and new payments from the standard amortisation formula, subtracts one from the other for the saving, and then divides the closing costs by it.",
+    a: "Divide the total closing costs by the monthly saving, then round up to a whole number of months. The calculator first works out the current and new payments from the standard amortization formula, subtracts one from the other for the saving, and then divides the closing costs by it.",
   },
   {
     q: "Is a shorter term better for breaking even?",
@@ -51,7 +51,7 @@ export default function RefinanceBreakEvenPage() {
 
           <h3>The method</h3>
           <p>
-            The calculator prices both loans with the standard amortisation formula and compares the
+            The calculator prices both loans with the standard amortization formula and compares the
             results:
           </p>
           <p className="rounded-md bg-slate-100 p-3 font-mono text-sm">

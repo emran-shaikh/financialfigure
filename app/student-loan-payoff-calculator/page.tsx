@@ -14,7 +14,7 @@ export const metadata = calculatorMetadata("student-loan-payoff-calculator");
 const faqs = [
   {
     q: "How is a student loan payment calculated?",
-    a: "On a standard repayment plan the loan is fully amortised: the payment is M = P × r ÷ (1 − (1 + r)^−n), where P is the balance, r is the monthly rate (rate ÷ 12) and n is the number of months in the plan. That payment covers all the interest that accrues each month and pays down the principal. This calculator uses the same formula and then simulates any extra payments.",
+    a: "On a standard repayment plan the loan is fully amortized: the payment is M = P × r ÷ (1 − (1 + r)^−n), where P is the balance, r is the monthly rate (rate ÷ 12) and n is the number of months in the plan. That payment covers all the interest that accrues each month and pays down the principal. This calculator uses the same formula and then simulates any extra payments.",
   },
   {
     q: "What are current federal student loan interest rates?",
@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "Does this include income-driven repayment or forgiveness?",
-    a: "No. It models a fixed payment on a fully amortised loan. Income-driven plans can set payments below the monthly interest, which causes the balance to grow — often called negative amortisation — and any forgiveness happens after a set number of qualifying payments. Those features are outside this model.",
+    a: "No. It models a fixed payment on a fully amortized loan. Income-driven plans can set payments below the monthly interest, which causes the balance to grow — often called negative amortization — and any forgiveness happens after a set number of qualifying payments. Those features are outside this model.",
   },
   {
     q: "How does unpaid interest capitalise?",
@@ -57,7 +57,7 @@ export default function StudentLoanPayoffCalculatorPage() {
           </p>
 
           <h3>The scheduled payment</h3>
-          <p>The level payment for a fully amortised loan is:</p>
+          <p>The level payment for a fully amortized loan is:</p>
           <p className="rounded-md bg-slate-100 p-3 font-mono text-sm">
             M = P × r ÷ (1 − (1 + r)<sup>−n</sup>)
           </p>

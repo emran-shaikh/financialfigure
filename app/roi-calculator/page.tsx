@@ -35,7 +35,7 @@ export default function RoiCalculatorPage() {
       intro={
         <p>
           Work out the return on any investment from its cost, its final value, any extra fees and
-          how long you held it. The calculator reports the ROI percentage, the annualised return and
+          how long you held it. The calculator reports the ROI percentage, the annualized return and
           the dollar profit, including additional costs in both.
         </p>
       }
@@ -60,10 +60,10 @@ export default function RoiCalculatorPage() {
             ROI = profit ÷ (I + X)
           </p>
           <p className="rounded-md bg-slate-100 p-3 font-mono text-sm">
-            annualised ROI = (1 + ROI)<sup>1/n</sup> − 1
+            annualized ROI = (1 + ROI)<sup>1/n</sup> − 1
           </p>
           <p>
-            The annualised figure applies the same compounding logic as a savings account, converting
+            The annualized figure applies the same compounding logic as a savings account, converting
             a total gain into a per-year rate. It is only computed when the holding period is at
             least one year; for shorter periods the simple ROI is shown unchanged.
           </p>
@@ -72,7 +72,7 @@ export default function RoiCalculatorPage() {
           <p>
             You invest $10,000, pay $500 in fees, and the investment is worth $14,000 after three
             years. The profit is $14,000 − $10,000 − $500 = $3,500 against a cost basis of $10,500,
-            so the ROI is about 33.3%. Annualised over three years, that is (1.333)^(1/3) − 1 ≈
+            so the ROI is about 33.3%. Annualized over three years, that is (1.333)^(1/3) − 1 ≈
             10.1% a year. Notice how the fees pulled the headline return down and how annualising
             gives a figure you can compare against a simple savings rate.
           </p>

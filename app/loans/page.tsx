@@ -30,7 +30,7 @@ export default function LoansPage() {
 
       <h2>How loan interest actually works</h2>
       <p>
-        An instalment loan such as an auto loan or student loan is amortised: each fixed payment covers
+        An instalment loan such as an auto loan or student loan is amortized: each fixed payment covers
         the interest that accrued since the last payment, and whatever is left reduces the balance.
         Because interest is charged on the outstanding balance, a payment made early in the loan saves
         far more than the same payment made later.

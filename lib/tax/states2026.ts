@@ -27,12 +27,27 @@
  *    published at source time, so the values reflect the prior (2025) published amounts. See notes in file.
  *  - Local/city/county income taxes are excluded (see per-state `note` where significant).
  *
- * Tax year: 2026
- * Last reviewed: 2026-11-12
+ * Tax year: 2026 (with verified 2027 state payroll rates for CA, MA, WA)
+ * Last reviewed: 2026-12-03
  */
 
 /** A marginal state bracket: income at or above `threshold` (and below the next bracket's threshold) is taxed at `ratePercent`. */
 export type StateBracket = [threshold: number, ratePercent: number];
+
+/** Employee-side state payroll tax (SDI, PFML, WA Cares) stored in percent (e.g. 0.58 = 0.58%). */
+export interface StatePayrollItem {
+  label: string;
+  /** Employee rate as a percentage (0.58 = 0.58% = 0.0058). */
+  ratePercent: number;
+  /** Annual taxable wage cap in dollars for 2026, if capped. Omit when uncapped. */
+  cap?: number;
+  /** Verified 2027 employee rate percentage, when published by the state agency. */
+  ratePercent2027?: number;
+  /** Verified 2027 wage cap, when published by the state agency. */
+  cap2027?: number;
+  /** Official state agency source URL. */
+  sourceUrl?: string;
+}
 
 export interface StateDef {
   /** URL slug used in /salary-after-tax/[state]. Lowercase kebab-case, e.g. "new-york", "district-of-columbia", "texas". */
@@ -49,8 +64,8 @@ export interface StateDef {
   head?: StateBracket[];
   /** Standard deduction / exemption amounts by filing status. Omit when the state has none (use 0). */
   deduction?: { single: number; married: number; head: number };
-  /** A flat employee-side state payroll tax that is NOT income tax (e.g. a paid-leave premium). Only include if you can cite it. */
-  payroll?: { label: string; rate: number };
+  /** Employee-side state payroll taxes that are NOT income tax (e.g. SDI, PFML, WA Cares). */
+  payroll?: StatePayrollItem[];
   /** true when the figures are best-effort and must be verified before launch. */
   approx?: boolean;
   /** Short human-readable note about local taxes or special rules, shown in the UI. Optional. */
@@ -104,50 +119,65 @@ export const STATES_2026: StateDef[] = [
     note: "Top rate 3.9%. Personal exemptions are credits. Bracket widths are 2025 figures (2026 not yet published at source time).",
   },
 
-  // Source: Tax Foundation 2026 table (approx: note j/n — 2026 inflation-adjusted brackets not published; 2025 widths shown).
-  // Mental-health services tax (1% over $1M) is included in the 13.3% top rate. Excludes SDI payroll tax.
+  // Source: California FTB 2026 Tax Rate Schedules (Schedule X/Y) & 2026 Standard Deduction ($5,900 / $11,800).
+  // CA EDD 2026 SDI rate: 1.3% uncapped (2027: 1.4% uncapped). Mental-health tax (1% over $1M) included in 13.3% tier.
   {
     slug: "california",
     name: "California",
     single: [
       [0, 1],
-      [11079, 2],
-      [26264, 4],
-      [41452, 6],
-      [57542, 8],
-      [72724, 9.3],
-      [371479, 10.3],
-      [445771, 11.3],
-      [742953, 12.3],
+      [11456, 2],
+      [27157, 4],
+      [42861, 6],
+      [59498, 8],
+      [75197, 9.3],
+      [384109, 10.3],
+      [460927, 11.3],
+      [768213, 12.3],
       [1000000, 13.3],
     ],
     married: [
       [0, 1],
-      [22158, 2],
-      [52528, 4],
-      [82904, 6],
-      [115084, 8],
-      [145448, 9.3],
-      [742958, 10.3],
-      [891542, 11.3],
+      [22912, 2],
+      [54314, 4],
+      [85722, 6],
+      [118996, 8],
+      [150394, 9.3],
+      [768218, 10.3],
+      [921854, 11.3],
       [1000000, 12.3],
-      [1485906, 13.3],
+      [1536426, 13.3],
     ],
-    deduction: { single: 5540, married: 11080, head: 5540 },
-    approx: true,
-    note: "Includes the 1% mental-health surtax above $1M. Excludes the State Disability Insurance payroll tax (~1.2-1.3%). Bracket widths are 2025 figures.",
+    deduction: { single: 5900, married: 11800, head: 11800 },
+    payroll: [
+      {
+        label: "CA State Disability Insurance (SDI)",
+        ratePercent: 1.3,
+        ratePercent2027: 1.4,
+        sourceUrl: "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+      },
+    ],
+    note: "Includes the 1% Behavioral Health Services surcharge above $1M and California SDI (1.3% uncapped in 2026; 1.4% in 2027). California does not impose city/county wage income taxes on employees.",
   },
 
-  // Source: Tax Foundation 2026 table (flat 4.4%).
+  // Source: Tax Foundation 2026 table (flat 4.4%); CO FAMLI 2026 employee share 0.44% up to $184,500.
   {
     slug: "colorado",
     name: "Colorado",
     single: [[0, 4.4]],
     deduction: { single: 16100, married: 32200, head: 16100 },
-    note: "Some jurisdictions levy local payroll/occupational taxes.",
+    payroll: [
+      {
+        label: "CO FAMLI (employee)",
+        ratePercent: 0.44,
+        cap: 184500,
+        sourceUrl: "https://famli.colorado.gov/",
+      },
+    ],
+    note: "Includes CO FAMLI (0.44% up to $184,500). Some cities (such as Denver and Aurora) levy small flat monthly local occupational privilege taxes.",
   },
 
-  // Source: Tax Foundation 2026 table (personal exemption used as the deduction; phased out at higher AGI).
+  // Source: Tax Foundation 2026 table (personal exemption used as the deduction; phased out at higher AGI); CT Paid Leave 0.50% up to $184,500.
   {
     slug: "connecticut",
     name: "Connecticut",
@@ -170,10 +200,18 @@ export const STATES_2026: StateDef[] = [
       [1000000, 6.99],
     ],
     deduction: { single: 15000, married: 24000, head: 15000 },
-    note: "Tax-benefit recapture can make high earners pay the top rate on more income. Personal exemption phases out at higher AGI.",
+    payroll: [
+      {
+        label: "CT Paid Leave (employee)",
+        ratePercent: 0.5,
+        cap: 184500,
+        sourceUrl: "https://www.ctpaidleave.org/",
+      },
+    ],
+    note: "Includes CT Paid Leave (0.50% up to $184,500). Tax-benefit recapture and personal exemption phase-outs apply at higher AGI.",
   },
 
-  // Source: Tax Foundation 2026 table (0% first bracket inserted to satisfy first-threshold=0 rule).
+  // Source: Tax Foundation 2026 table (0% first bracket inserted to satisfy first-threshold=0 rule); DE Paid Leave max employee share 0.40% up to $184,500.
   {
     slug: "delaware",
     name: "Delaware",
@@ -187,6 +225,15 @@ export const STATES_2026: StateDef[] = [
       [60000, 6.6],
     ],
     deduction: { single: 3250, married: 6500, head: 3250 },
+    payroll: [
+      {
+        label: "DE Paid Leave (max employee)",
+        ratePercent: 0.4,
+        cap: 184500,
+        sourceUrl: "https://labor.delaware.gov/divisions/paid-leave/",
+      },
+    ],
+    note: "Includes DE Paid Leave (up to 0.40% employee share on wages up to $184,500). Wilmington levies a 1.25% local earned income tax.",
   },
 
   // Source: Tax Foundation 2026 table (DC uses the same brackets for all filing statuses).
@@ -336,7 +383,7 @@ export const STATES_2026: StateDef[] = [
     note: "Louisiana moved to a flat 3.0% for 2026.",
   },
 
-  // Source: Tax Foundation 2026 table (personal exemption used as the deduction; phases out).
+  // Source: Tax Foundation 2026 table (personal exemption used as the deduction; phases out); ME PFML 0.50% employee share up to $184,500.
   {
     slug: "maine",
     name: "Maine",
@@ -351,7 +398,15 @@ export const STATES_2026: StateDef[] = [
       [129749, 7.15],
     ],
     deduction: { single: 8350, married: 16700, head: 8350 },
-    note: "Standard deduction and personal exemption phase out at higher income.",
+    payroll: [
+      {
+        label: "ME Paid Family & Medical Leave (employee)",
+        ratePercent: 0.5,
+        cap: 184500,
+        sourceUrl: "https://www.maine.gov/paidleave/",
+      },
+    ],
+    note: "Includes ME PFML (0.50% employee share up to $184,500). Standard deduction and personal exemption phase out at higher income.",
   },
 
   // Source: Tax Foundation 2026 table.
@@ -386,19 +441,26 @@ export const STATES_2026: StateDef[] = [
     note: "County income taxes apply statewide (average ~2.4% of AGI). Additional 2% capital-gains surtax above $350k AGI is excluded.",
   },
 
-  // Source: Tax Foundation 2026 table (approx: note j — 2026 bracket threshold not published; 2025 value shown).
-  // 4% surtax on income over ~$1.08M produces the 9% top bracket. Paid Family & Medical Leave payroll tax cited (note rr).
+  // Source: Mass.gov 2026 Fair Share surtax threshold ($1,107,750) and 2026 PFML employee rate (0.46% up to SS wage base).
   {
     slug: "massachusetts",
     name: "Massachusetts",
     single: [
       [0, 5],
-      [1083150, 9],
+      [1107750, 9],
     ],
     deduction: { single: 4400, married: 8800, head: 4400 },
-    payroll: { label: "Paid Family and Medical Leave (employee share)", rate: 0.46 },
-    approx: true,
-    note: "5% flat plus a 4% surtax above ~$1.08M (threshold is a 2025 figure). No standard deduction; personal exemption modeled.",
+    payroll: [
+      {
+        label: "MA Paid Family & Medical Leave (employee)",
+        ratePercent: 0.46,
+        cap: 184500,
+        ratePercent2027: 0.46,
+        cap2027: 192300,
+        sourceUrl: "https://www.mass.gov/info-details/pfml-employer-and-employee-contribution-rates",
+      },
+    ],
+    note: "5% flat plus a 4% Fair Share surtax above $1,107,750 (2026 threshold), plus 0.46% employee PFML up to the Social Security wage base. Personal exemption modeled.",
   },
 
   // Source: Tax Foundation 2026 table (flat 4.25%; personal exemption modeled as the deduction).
@@ -410,7 +472,7 @@ export const STATES_2026: StateDef[] = [
     note: "City income taxes exist in ~24 cities (average ~0.16% of AGI).",
   },
 
-  // Source: Tax Foundation 2026 table.
+  // Source: Tax Foundation 2026 table; MN Paid Leave 2026 employee share 0.44% up to $184,500.
   {
     slug: "minnesota",
     name: "Minnesota",
@@ -427,7 +489,15 @@ export const STATES_2026: StateDef[] = [
       [337930, 9.85],
     ],
     deduction: { single: 15300, married: 30600, head: 15300 },
-    note: "Standard deduction phases down at higher income. A separate 1% surtax on net investment income over $1M is excluded.",
+    payroll: [
+      {
+        label: "MN Paid Leave (employee)",
+        ratePercent: 0.44,
+        cap: 184500,
+        sourceUrl: "https://mn.gov/deed/paidleave/",
+      },
+    ],
+    note: "Includes MN Paid Leave (0.44% up to $184,500). Standard deduction phases down at higher income; separate 1% net investment income surtax over $1M is excluded.",
   },
 
   // Source: Tax Foundation 2026 table (0% first bracket inserted to satisfy first-threshold=0 rule).
@@ -531,7 +601,21 @@ export const STATES_2026: StateDef[] = [
       [1000000, 10.75],
     ],
     deduction: { single: 1000, married: 2000, head: 1000 },
-    note: "Personal exemption modeled as the deduction. Additional exemptions/deductions for age and dependents are not modeled.",
+    payroll: [
+      {
+        label: "NJ Temporary Disability (TDI)",
+        ratePercent: 0.19,
+        cap: 171100,
+        sourceUrl: "https://www.nj.gov/labor/myleavebenefits/",
+      },
+      {
+        label: "NJ Family Leave (FLI)",
+        ratePercent: 0.23,
+        cap: 171100,
+        sourceUrl: "https://www.nj.gov/labor/myleavebenefits/",
+      },
+    ],
+    note: "Includes NJ TDI (0.19%) and FLI (0.23%) capped at $171,100 in 2026 (employee SUI/WF/SWF ~0.425% up to $44,800 not shown separately). Personal exemption modeled as deduction.",
   },
 
   // Source: Tax Foundation 2026 table (personal exemption is a deduction for dependents, note jj).
@@ -585,7 +669,15 @@ export const STATES_2026: StateDef[] = [
       [25000000, 10.9],
     ],
     deduction: { single: 8000, married: 16050, head: 8000 },
-    note: "Excludes NYC (approx 3.0-3.9%) and Yonkers (approx 1.6% of AGI) local income taxes. Tax-benefit recapture applies at high income.",
+    payroll: [
+      {
+        label: "NY Paid Family Leave (PFL)",
+        ratePercent: 0.432,
+        cap: 95348.76,
+        sourceUrl: "https://paidfamilyleave.ny.gov/cost-and-deductions",
+      },
+    ],
+    note: "Includes NY Paid Family Leave (0.432% up to $95,348.76, max $411.91/yr). Excludes NYC (~3.078–3.876%) and Yonkers local income taxes and NY DBL (capped at $0.60/wk).",
   },
 
   // Source: Tax Foundation 2026 table (flat 3.99%).
@@ -665,7 +757,15 @@ export const STATES_2026: StateDef[] = [
       [250000, 9.9],
     ],
     deduction: { single: 2910, married: 5820, head: 2910 },
-    note: "Top bracket is not fully indexed. Some jurisdictions levy local payroll taxes (~0.18%).",
+    payroll: [
+      {
+        label: "Paid Leave Oregon (employee)",
+        ratePercent: 0.6,
+        cap: 184500,
+        sourceUrl: "https://paidleave.oregon.gov/",
+      },
+    ],
+    note: "Includes Paid Leave Oregon (0.60% employee share up to $184,500). Excludes Oregon statewide transit tax (0.1%) and local Metro/TriMet taxes.",
   },
 
   // Source: Tax Foundation 2026 table (flat 3.07%; no standard deduction and no personal exemption).
@@ -687,7 +787,15 @@ export const STATES_2026: StateDef[] = [
       [186450, 5.99],
     ],
     deduction: { single: 11200, married: 22400, head: 11200 },
-    note: "Standard deduction, personal exemption and dependency exemption all phase out between ~$261k and ~$290.8k of modified federal AGI.",
+    payroll: [
+      {
+        label: "RI Temporary Disability & Caregiver (TDI/TCI)",
+        ratePercent: 1.1,
+        cap: 100000,
+        sourceUrl: "https://dlt.ri.gov/individuals/temporary-disability-caregiver-insurance",
+      },
+    ],
+    note: "Includes RI TDI/TCI (1.10% up to $100,000, max $1,100/yr). Standard deduction and exemptions phase out between ~$261k and ~$290.8k of modified federal AGI.",
   },
 
   // Source: Tax Foundation 2026 table (0% first bracket inserted; top rate reverts mid-2026, note qq).
@@ -769,13 +877,28 @@ export const STATES_2026: StateDef[] = [
   },
 
   // Source: Tax Foundation 2026 table — no tax on wage income; 7% excise tax on long-term capital gains only.
-  // WA Cares payroll tax cited (note ss).
+  // WA Cares (0.58% uncapped, wacaresfund.wa.gov) and WA Paid Family & Medical Leave (1.13% × 71.43% = 0.807159% up to $184,500, paidleave.wa.gov).
   {
     slug: "washington",
     name: "Washington",
     none: true,
-    payroll: { label: "WA Cares (long-term care, employee withholding)", rate: 0.58 },
-    note: "No tax on wages. A 7% excise tax applies to long-term capital gains above a threshold (not income tax).",
+    payroll: [
+      {
+        label: "WA Cares (long-term care)",
+        ratePercent: 0.58,
+        ratePercent2027: 0.58,
+        sourceUrl: "https://wacaresfund.wa.gov/",
+      },
+      {
+        label: "WA Paid Family & Medical Leave (employee)",
+        ratePercent: 0.807159,
+        cap: 184500,
+        ratePercent2027: 0.8484,
+        cap2027: 192300,
+        sourceUrl: "https://paidleave.wa.gov/premium-rates/",
+      },
+    ],
+    note: "No state income tax on wages. Employee payroll deductions include WA Cares (0.58% uncapped) and WA PFML (~0.807% in 2026 / ~0.848% in 2027 up to the Social Security wage base). A separate 7% excise tax applies only to high long-term capital gains.",
   },
 
   // Source: Tax Foundation 2026 table (personal exemption modeled as the deduction).

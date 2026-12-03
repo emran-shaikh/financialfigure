@@ -14,7 +14,8 @@ Financial Figure (https://www.financialfigure.com) is an educational finance pla
 
 ## Paycheck & Tax Calculators
 
-- [Paycheck Calculator by State (2026)](https://www.financialfigure.com/salary-after-tax): Estimate 2026 take-home pay in all 50 states and Washington DC with federal income tax, Social Security, Medicare, and state tax breakdowns.
+- [Paycheck Calculator by State (2026 & 2027)](https://www.financialfigure.com/salary-after-tax): Estimate 2026 and 2027 take-home pay in all 50 states and Washington DC with federal income tax, Social Security, Medicare, and state tax breakdowns.
+- [2027 Federal Tax Brackets & Paycheck Guide](https://www.financialfigure.com/2027-tax-brackets): Official 2027 IRS standard deductions, tax brackets (Rev. Proc. 2026-35), $192,300 Social Security wage base, retirement limits, and 2026 vs 2027 paycheck comparison.
 - [Hourly to Salary Calculator](https://www.financialfigure.com/hourly-to-salary-calculator): Convert an hourly wage to annual, monthly, and weekly pay, or convert salary back to an hourly rate with overtime examples.
 - [Self-Employment Tax Calculator](https://www.financialfigure.com/self-employment-tax-calculator): Estimate 1099 self-employment tax (Social Security and Medicare) plus federal income tax and quarterly estimated payments.
 - [Bonus Tax Calculator](https://www.financialfigure.com/bonus-tax-calculator): Compare net bonus withholding using the IRS flat 22% supplemental rate against the aggregate withholding method.

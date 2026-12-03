@@ -69,7 +69,7 @@ export default function BonusTaxCalculatorPage() {
           <h3>Method B — the aggregate method</h3>
           <p>
             The aggregate method is more precise. The employer adds the bonus to your regular wages,
-            calculates the tax on the combined amount using the annualised brackets, and subtracts the
+            calculates the tax on the combined amount using the annualized brackets, and subtracts the
             tax already withheld on the regular wages. The bonus is effectively withheld at your
             marginal rate — 24%, 32% or whatever bracket the extra income lands in.
           </p>
@@ -98,7 +98,7 @@ export default function BonusTaxCalculatorPage() {
           <p>
             It covers federal income-tax withholding and FICA only. State and local income tax,
             pre-tax deductions on the bonus, employer-share taxes and any 401(k) contribution from the
-            bonus are not modelled. Wages from a second employer, or the $1,000,000 threshold being
+            bonus are not modeled. Wages from a second employer, or the $1,000,000 threshold being
             reached across multiple employers, can also change the picture. Use the result as an
             estimate and confirm your numbers with payroll or a tax professional.
           </p>

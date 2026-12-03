@@ -69,7 +69,7 @@ export default function TermsPage() {
         The site displays advertising served by Google AdSense and may use third-party analytics.
         Those providers have their own terms and privacy policies, which we do not control. See the{" "}
         <Link href="/privacy-policy">privacy policy</Link> for details and for how to opt out of
-        personalised advertising.
+        personalized advertising.
       </p>
 
       <h2>7. Limitation of liability</h2>

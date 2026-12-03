@@ -13,7 +13,7 @@ export const metadata = calculatorMetadata("auto-loan-calculator");
 const faqs = [
   {
     q: "How is a car payment calculated?",
-    a: "The finance office first works out the amount financed: the negotiated price minus your down payment and any trade-in, plus sales tax and title, registration and dealer fees. That amount is then repaid with the standard amortisation formula M = P × r ÷ (1 − (1 + r)^−n), where P is the amount financed, r is the monthly interest rate (APR ÷ 12) and n is the number of monthly payments.",
+    a: "The finance office first works out the amount financed: the negotiated price minus your down payment and any trade-in, plus sales tax and title, registration and dealer fees. That amount is then repaid with the standard amortization formula M = P × r ÷ (1 − (1 + r)^−n), where P is the amount financed, r is the monthly interest rate (APR ÷ 12) and n is the number of monthly payments.",
   },
   {
     q: "Do I pay sales tax on a trade-in?",
@@ -80,7 +80,7 @@ export default function AutoLoanCalculatorPage() {
 
           <h3>The monthly payment formula</h3>
           <p>
-            Once the amount financed is known, the payment is the standard amortised-loan payment, the same
+            Once the amount financed is known, the payment is the standard amortized-loan payment, the same
             mathematics that underlies a mortgage:
           </p>
           <p className="rounded-md bg-slate-100 p-3 font-mono text-sm">
@@ -103,7 +103,7 @@ export default function AutoLoanCalculatorPage() {
           <h3>What this calculator does not include</h3>
           <p>
             Insurance, GAP coverage, extended warranties, prepaid maintenance and manufacturer rebates are not
-            modelled, and state tax rules vary — some states tax the full price, others offer trade-in credits or
+            modeled, and state tax rules vary — some states tax the full price, others offer trade-in credits or
             cap the rate. Rates are set by the lender and move with credit score and the market. Use the result as
             a planning estimate and confirm the final numbers with the dealer&apos;s finance office.
           </p>

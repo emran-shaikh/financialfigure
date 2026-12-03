@@ -6,9 +6,9 @@ import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Paycheck Calculator by State (2026)",
+  title: "Paycheck Calculator by State (2026 & 2027)",
   description:
-    "Estimate 2026 take-home pay in all 50 states and DC, with federal income tax, Social Security, Medicare and state income tax.",
+    "Estimate 2026 and 2027 take-home pay in all 50 states and DC, with federal income tax, Social Security, Medicare, state income tax and state payroll deductions.",
   path: "/salary-after-tax",
 });
 
@@ -19,14 +19,16 @@ export default function SalaryAfterTaxIndex() {
   return (
     <PageShell
       title="Paycheck calculator by state"
-      updated="2026-11-12"
+      updated="2026-12-03"
       crumbs={[{ href: "/salary-after-tax", label: "Paycheck by state" }]}
       adSlotId="state-index-footer"
       intro={
         <p>
           Your take-home pay depends on where you live as much as on what you earn. Pick a state to see
-          a 2026 estimate of your net pay per paycheck, including federal income tax, Social Security,
-          Medicare and state income tax.
+          a 2026 estimate (plus a 2027 IRS/SSA preview) of your net pay per paycheck, including
+          federal income tax, Social Security, Medicare, state income tax, and employee payroll
+          deductions. See the{" "}
+          <Link href="/2027-tax-brackets">2027 federal tax brackets &amp; paycheck changes</Link>.
         </p>
       }
     >

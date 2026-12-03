@@ -55,7 +55,7 @@ export default function CompoundInterestCalculatorPage() {
           <h3>The formula behind the result</h3>
           <p>
             The nominal annual rate is first converted into an effective monthly rate so that any
-            compounding frequency can be modelled consistently:
+            compounding frequency can be modeled consistently:
           </p>
           <p className="rounded-md bg-slate-100 p-3 font-mono text-sm">
             rm = (1 + r ÷ m)<sup>m/12</sup> − 1
@@ -95,7 +95,7 @@ export default function CompoundInterestCalculatorPage() {
             Investment fees, taxes on dividends and capital gains, and inflation are all excluded.
             Each of those reduces real-world growth. If you want to see the effect of tax-advantaged
             accounts or the drag from rising prices, the 401(k) calculator and the inflation
-            calculator build on the same maths with those factors in view.
+            calculator build on the same math with those factors in view.
           </p>
         </>
       }

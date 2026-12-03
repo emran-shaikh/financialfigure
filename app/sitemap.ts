@@ -4,33 +4,35 @@ import { STATES_2026 } from "@/lib/tax/states2026";
 import { absoluteUrl } from "@/lib/site";
 
 /**
- * Sitemap for every indexable route: the core pages, every calculator and every
- * state paycheck page. Legal pages are included but given a low priority.
- *
- * `lastModified` uses a single reviewed date rather than the build time so the
- * file stays stable between deploys (search engines dislike noisy lastmod).
+ * Sitemap for every indexable route with accurate per-section lastModified dates
+ * matching our actual content/data updates.
  */
-const LAST_UPDATED = new Date("2026-11-25");
+const TAX_DATA_UPDATED = new Date("2026-12-03");
+const HUB_UPDATED = new Date("2026-11-24");
+const PRIVACY_UPDATED = new Date("2026-11-17");
+const CORE_STATIC_UPDATED = new Date("2026-11-12");
 
 type Entry = {
   path: string;
   priority: number;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  lastModified: Date;
 };
 
 const CORE_PAGES: Entry[] = [
-  { path: "/", priority: 1.0, changeFrequency: "weekly" },
-  { path: "/mortgages", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/calculators", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/salary-after-tax", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/loans", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/saving-and-investing", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/methodology", priority: 0.5, changeFrequency: "yearly" },
-  { path: "/about", priority: 0.4, changeFrequency: "yearly" },
-  { path: "/contact", priority: 0.4, changeFrequency: "yearly" },
-  { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
-  { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
-  { path: "/disclaimer", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/", priority: 1.0, changeFrequency: "weekly", lastModified: TAX_DATA_UPDATED },
+  { path: "/2027-tax-brackets", priority: 0.9, changeFrequency: "weekly", lastModified: TAX_DATA_UPDATED },
+  { path: "/mortgages", priority: 0.9, changeFrequency: "weekly", lastModified: HUB_UPDATED },
+  { path: "/calculators", priority: 0.9, changeFrequency: "weekly", lastModified: HUB_UPDATED },
+  { path: "/salary-after-tax", priority: 0.9, changeFrequency: "weekly", lastModified: TAX_DATA_UPDATED },
+  { path: "/loans", priority: 0.7, changeFrequency: "monthly", lastModified: CORE_STATIC_UPDATED },
+  { path: "/saving-and-investing", priority: 0.7, changeFrequency: "monthly", lastModified: CORE_STATIC_UPDATED },
+  { path: "/methodology", priority: 0.6, changeFrequency: "monthly", lastModified: TAX_DATA_UPDATED },
+  { path: "/about", priority: 0.4, changeFrequency: "yearly", lastModified: CORE_STATIC_UPDATED },
+  { path: "/contact", priority: 0.4, changeFrequency: "yearly", lastModified: CORE_STATIC_UPDATED },
+  { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly", lastModified: PRIVACY_UPDATED },
+  { path: "/terms", priority: 0.3, changeFrequency: "yearly", lastModified: CORE_STATIC_UPDATED },
+  { path: "/disclaimer", priority: 0.3, changeFrequency: "yearly", lastModified: CORE_STATIC_UPDATED },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -38,16 +40,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     path: `/${c.slug}`,
     priority: c.featured ? 0.9 : 0.8,
     changeFrequency: "monthly",
+    lastModified: c.dataDriven ? TAX_DATA_UPDATED : HUB_UPDATED,
   }));
 
   const statePages: Entry[] = STATES_2026.map((s) => ({
     path: `/salary-after-tax/${s.slug}`,
     priority: 0.7,
     changeFrequency: "monthly",
+    lastModified: TAX_DATA_UPDATED,
   }));
 
-  // Deduplicate by path (e.g. /salary-after-tax is both a core page and a
-  // calculator slug) while keeping the first occurrence.
   const seen = new Set<string>();
   const entries: Entry[] = [];
   for (const entry of [...CORE_PAGES, ...calculatorPages, ...statePages]) {
@@ -58,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return entries.map((entry) => ({
     url: absoluteUrl(entry.path),
-    lastModified: LAST_UPDATED,
+    lastModified: entry.lastModified,
     changeFrequency: entry.changeFrequency,
     priority: entry.priority,
   }));

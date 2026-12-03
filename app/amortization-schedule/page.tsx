@@ -43,7 +43,7 @@ export default function AmortizationSchedulePage() {
         <>
           <h2>How the amortization schedule works</h2>
           <p>
-            A fully amortising loan spreads the repayment of principal evenly across the term while
+            A fully amortizing loan spreads the repayment of principal evenly across the term while
             charging interest on whatever balance is still outstanding. The result is a payment of
             constant size that changes in composition every month. This page builds that table for
             your loan and lets you add extra principal to see the effect on the payoff date.
@@ -51,7 +51,7 @@ export default function AmortizationSchedulePage() {
 
           <h3>The payment formula</h3>
           <p>
-            The fixed monthly payment comes from the standard amortisation formula:
+            The fixed monthly payment comes from the standard amortization formula:
           </p>
           <p className="rounded-md bg-slate-100 p-3 font-mono text-sm">
             M = P × r ÷ (1 − (1 + r)<sup>−n</sup>)

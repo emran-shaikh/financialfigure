@@ -34,7 +34,7 @@ export default function ContactPage() {
 
       <h2>Privacy requests</h2>
       <p>
-        For questions about what the site collects — and how to opt out of personalised advertising —
+        For questions about what the site collects — and how to opt out of personalized advertising —
         see the <a href="/privacy-policy">privacy policy</a>.
       </p>
     </PageShell>

@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import { calculatePaycheck, stateBrackets, stateIncomeTax } from "./paycheck";
 import { STATES_2026, getState } from "./states2026";
 import { PAYROLL_2026 } from "./federal2026";
+import { TEST_VECTORS_2027_SINGLE } from "./federal2027";
 
 const TX = getState("texas")!;
 const CA = getState("california")!;
+const WA = getState("washington")!;
+const MA = getState("massachusetts")!;
 
 describe("calculatePaycheck — federal layer", () => {
   it("computes federal tax, FICA and net pay for $75,000 in Texas", () => {
@@ -82,7 +85,7 @@ describe("calculatePaycheck — federal layer", () => {
 });
 
 describe("calculatePaycheck — state layer", () => {
-  it("applies California's graduated brackets after the state deduction", () => {
+  it("applies California's 2026 FTB brackets after standard deduction and 1.3% SDI", () => {
     const r = calculatePaycheck({
       grossAnnual: 75_000,
       filing: "single",
@@ -90,10 +93,39 @@ describe("calculatePaycheck — state layer", () => {
       periodsPerYear: 26,
       state: CA,
     });
-    // 5,540 state standard deduction -> 69,460 taxable.
-    // 110.79 + 303.70 + 607.52 + 965.40 + 953.44 = 2,940.85
-    expect(r.stateIncomeTax).toBeCloseTo(2_940.85, 1);
+    // 5,900 state standard deduction -> 69,100 taxable.
+    // 114.56 + 314.02 + 628.16 + 998.22 + 768.16 = 2,823.12
+    expect(r.stateIncomeTax).toBeCloseTo(2_823.12, 1);
+    // 1.3% uncapped CA SDI on 75,000 = 975
+    expect(r.statePayroll).toBeCloseTo(975, 2);
     expect(r.net).toBeLessThan(61_592.5);
+  });
+
+  it("computes Washington WA Cares (0.58%) and PFML (~0.807%) accurately for $75,000", () => {
+    const r = calculatePaycheck({
+      grossAnnual: 75_000,
+      filing: "single",
+      preTaxAnnual: 0,
+      periodsPerYear: 26,
+      state: WA,
+    });
+    expect(r.stateIncomeTax).toBe(0);
+    expect(r.statePayrollItems).toHaveLength(2);
+    expect(r.statePayrollItems[0].amount).toBeCloseTo(435, 1);
+    expect(r.statePayrollItems[1].amount).toBeCloseTo(605.37, 1);
+    expect(r.statePayroll).toBeCloseTo(1_040.37, 1);
+    expect(r.effectiveTotalRate).toBeLessThan(0.25);
+  });
+
+  it("computes Massachusetts 0.46% PFML accurately for $75,000", () => {
+    const r = calculatePaycheck({
+      grossAnnual: 75_000,
+      filing: "single",
+      preTaxAnnual: 0,
+      periodsPerYear: 26,
+      state: MA,
+    });
+    expect(r.statePayroll).toBeCloseTo(345, 2);
   });
 
   it("charges no state income tax in the nine no-tax states", () => {
@@ -180,10 +212,31 @@ describe("data integrity across all 51 jurisdictions", () => {
             expect(Number.isFinite(r.perPeriodNet), label).toBe(true);
             expect(r.net, label).toBeGreaterThanOrEqual(-0.01);
             expect(r.effectiveTotalRate, label).toBeGreaterThanOrEqual(0);
-            expect(r.effectiveTotalRate, label).toBeLessThanOrEqual(1);
+            expect(r.effectiveTotalRate, label).toBeLessThanOrEqual(0.58);
+            if (salary > 0 && salary <= 100_000) {
+              expect(r.effectiveTotalRate, `${label} under 45% ceiling`).toBeLessThanOrEqual(0.45);
+            }
+            if (salary > 0) {
+              expect(r.statePayroll, `${label} payroll <= 3% of gross`).toBeLessThanOrEqual(salary * 0.03 + 0.01);
+              expect(r.stateIncomeTax, `${label} state tax <= 15% of gross`).toBeLessThanOrEqual(salary * 0.15 + 0.01);
+            }
           }
         }
       }
+    }
+  });
+
+  it("matches all 2027 hand-computed single-filer federal test vectors", () => {
+    for (const [gross, expectedNet] of TEST_VECTORS_2027_SINGLE) {
+      const r = calculatePaycheck({
+        grossAnnual: gross,
+        filing: "single",
+        preTaxAnnual: 0,
+        periodsPerYear: 26,
+        state: TX,
+        taxYear: 2027,
+      });
+      expect(Math.abs(r.net - expectedNet), `2027 TX $${gross}`).toBeLessThanOrEqual(1);
     }
   });
 

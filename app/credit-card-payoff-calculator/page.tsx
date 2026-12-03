@@ -61,7 +61,7 @@ export default function CreditCardPayoffCalculatorPage() {
               we count how many months it takes to reach zero.
             </li>
             <li>
-              <strong>Target time:</strong> we invert the amortisation formula to find the payment that clears the
+              <strong>Target time:</strong> we invert the amortization formula to find the payment that clears the
               balance in exactly the number of months you choose.
             </li>
           </ul>
@@ -87,7 +87,7 @@ export default function CreditCardPayoffCalculatorPage() {
           <p>
             It assumes you add no new purchases and that the APR stays constant. Real statements use an average
             daily balance, may compound interest, and can change the rate. Fees, promotional rates and balance
-            transfer offers are not modelled. Use the result as a guide and check your statement for the exact
+            transfer offers are not modeled. Use the result as a guide and check your statement for the exact
             finance charge.
           </p>
         </>

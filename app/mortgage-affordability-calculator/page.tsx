@@ -62,7 +62,7 @@ export default function MortgageAffordabilityPage() {
           <p>
             That shared figure is your total monthly housing budget. From it the calculator subtracts
             the monthly property tax, homeowners insurance and HOA dues, leaving the amount available
-            for principal and interest. It then inverts the standard amortisation formula to find the
+            for principal and interest. It then inverts the standard amortization formula to find the
             loan that fits that payment, and finally adds your down payment to reach the home price.
             Because property tax is charged on the price you are solving for, the calculator repeats
             the last steps until the price settles.

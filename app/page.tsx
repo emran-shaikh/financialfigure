@@ -38,7 +38,10 @@ export default function HomePage() {
           </Link>
         </div>
         <p className="mt-6 text-sm text-teal-100">
-          {CALCULATORS.length} calculators · 51 state tax pages · updated for the 2026 tax year
+          {CALCULATORS.length} calculators · 51 state tax pages · updated for 2026 &amp;{" "}
+          <Link href="/2027-tax-brackets" className="underline underline-offset-2 hover:text-white">
+            2027 IRS tax changes
+          </Link>
         </p>
       </section>
 
@@ -99,9 +102,9 @@ export default function HomePage() {
           <div>
             <h3 className="font-semibold text-slate-900">Standard, published formulas</h3>
             <p className="mt-2 text-sm text-slate-600">
-              Every result comes from the textbook formula for that problem — the amortisation formula
+              Every result comes from the textbook formula for that problem — the amortization formula
               for loans, the IRS rate schedules for income tax, and the 6.2% / 1.45% FICA rates for
-              payroll tax. The formula is printed on each calculator page, so you can check the maths
+              payroll tax. The formula is printed on each calculator page, so you can check the math
               yourself.
             </p>
           </div>
