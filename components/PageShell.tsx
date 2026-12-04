@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import AdSlot from "@/components/AdSlot";
 import Breadcrumbs, { breadcrumbJsonLd } from "@/components/Breadcrumbs";
@@ -8,9 +9,11 @@ interface PageShellProps {
   title: string;
   /** Short lead paragraph under the H1. */
   intro?: ReactNode;
-  /** Last-updated date (ISO) shown under the title. */
+  /** Last-updated / data-reviewed date (ISO) shown under the title. */
   updated?: string;
   updatedLabel?: string;
+  /** Show the "Sources & formulas" link next to the date. Defaults to true. */
+  showSourcesLink?: boolean;
   /** Breadcrumb trail, excluding the leading "Home" item. */
   crumbs: { href: string; label: string }[];
   /**
@@ -41,7 +44,8 @@ export default function PageShell({
   title,
   intro,
   updated,
-  updatedLabel = "Last updated",
+  updatedLabel = "Data reviewed",
+  showSourcesLink = true,
   crumbs,
   adSlotId,
   collection,
@@ -62,8 +66,17 @@ export default function PageShell({
         {title}
       </h1>
       {updated && (
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-xs text-slate-500">
           {updatedLabel} <time dateTime={updated}>{updated}</time>
+          {showSourcesLink && (
+            <>
+              {" "}
+              ·{" "}
+              <Link href="/methodology" className="text-teal-800 underline underline-offset-2">
+                Sources &amp; formulas
+              </Link>
+            </>
+          )}
         </p>
       )}
       {intro && <div className="mt-4 text-lg text-slate-600">{intro}</div>}

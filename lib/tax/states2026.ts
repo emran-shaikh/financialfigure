@@ -876,7 +876,7 @@ export const STATES_2026: StateDef[] = [
     deduction: { single: 8750, married: 17500, head: 8750 },
   },
 
-  // Source: Tax Foundation 2026 table — no tax on wage income; 7% excise tax on long-term capital gains only.
+  // Source: Tax Foundation 2026 table & WA Dept. of Revenue (https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax).
   // WA Cares (0.58% uncapped, wacaresfund.wa.gov) and WA Paid Family & Medical Leave (1.13% × 71.43% = 0.807159% up to $184,500, paidleave.wa.gov).
   {
     slug: "washington",
@@ -898,7 +898,7 @@ export const STATES_2026: StateDef[] = [
         sourceUrl: "https://paidleave.wa.gov/premium-rates/",
       },
     ],
-    note: "No state income tax on wages. Employee payroll deductions include WA Cares (0.58% uncapped) and WA PFML (~0.807% in 2026 / ~0.848% in 2027 up to the Social Security wage base). A separate 7% excise tax applies only to high long-term capital gains.",
+    note: "No state income tax on wages. Employee payroll deductions include WA Cares (0.58% uncapped) and WA PFML (~0.807% in 2026 / ~0.848% in 2027 up to the Social Security wage base). Washington also has a capital gains excise tax on certain long-term gains: 7% on the first $1 million of taxable gains and 9.9% above that (from tax year 2025), after a standard deduction.",
   },
 
   // Source: Tax Foundation 2026 table (personal exemption modeled as the deduction).

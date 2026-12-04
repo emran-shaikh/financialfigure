@@ -29,13 +29,12 @@ export default function SiteHeader() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2">
         <Link href="/" className="flex items-center" aria-label={`${SITE.name} home`}>
           <Image
-            src="/logo.png"
+            src="/logo-sm.png"
             alt={SITE.name}
-            width={1776}
-            height={608}
-            sizes="164px"
+            width={164}
+            height={56}
             className="h-14 w-auto"
-            priority
+            preload
           />
         </Link>
 

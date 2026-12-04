@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: "Does Washington really have zero paycheck taxes?",
-    a: "Washington has no state income tax on wages, but W-2 workers still pay two state payroll deductions: WA Cares (0.58% uncapped) and Washington Paid Family & Medical Leave (~0.807% employee share in 2026 up to $184,500; ~0.848% in 2027 up to $192,300). Washington also levies a 7% excise tax on high long-term capital gains.",
+    a: "Washington has no state income tax on wages, but W-2 workers still pay two state payroll deductions: WA Cares (0.58% uncapped) and Washington Paid Family & Medical Leave (~0.807% employee share in 2026 up to $184,500; ~0.848% in 2027 up to $192,300). Washington also has a capital gains excise tax on certain long-term gains: 7% on the first $1 million of taxable gains and 9.9% above that (from tax year 2025), after a standard deduction.",
   },
   {
     q: "How much more do you keep in a no-income-tax state on a $100,000 salary?",
@@ -135,7 +135,17 @@ export default function StatesWithNoIncomeTaxPage() {
         <Link href="/salary-after-tax/washington">Washington</Link> also levies zero wage income tax,
         but deducts two mandatory employee payroll contributions: <strong>WA Cares (0.58%)</strong>{" "}
         and <strong>WA Paid Family &amp; Medical Leave (~0.807% in 2026)</strong>, totaling $1,387 on
-        a $100,000 salary ($77,848 net).
+        a $100,000 salary ($77,848 net). Washington also has a capital gains excise tax on certain
+        long-term gains: 7% on the first $1 million of taxable gains and 9.9% above that (from tax
+        year 2025), after a standard deduction (source:{" "}
+        <a
+          href="https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Washington Department of Revenue
+        </a>
+        ).
       </p>
 
       <h2>Quick links to every no-tax paycheck calculator</h2>

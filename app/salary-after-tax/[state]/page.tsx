@@ -109,7 +109,7 @@ export default async function Page({ params }: { params: Promise<{ state: string
     {
       q: `Does ${st.name} have state income tax or employee payroll deductions?`,
       a: st.none
-        ? `${st.name} imposes zero state income tax on wages.${st.payroll?.length ? ` However, employees pay ${st.payroll.map((p) => `${p.label} (${p.ratePercent}%)`).join(" and ")}.` : ""}`
+        ? `${st.name} imposes zero state income tax on wages.${st.payroll?.length ? ` However, employees pay ${st.payroll.map((p) => `${p.label} (${p.ratePercent}%)`).join(" and ")}.` : ""}${st.slug === "washington" ? " Washington also has a capital gains excise tax on certain long-term gains: 7% on the first $1 million of taxable gains and 9.9% above that (from tax year 2025), after a standard deduction." : ""}`
         : `${st.name} taxes wage income at ${st.single!.length === 1 ? `a flat ${topRate}% rate` : `graduated rates up to ${topRate}%`}${singleDeduction > 0 ? ` after a ${usd(singleDeduction)} single deduction/exemption (${usd(marriedDeduction)} married filing jointly)` : ""}.${st.payroll?.length ? ` Employees also contribute to ${st.payroll.map((p) => `${p.label} (${p.ratePercent}%)`).join(" and ")}.` : ""}`,
     },
     {
@@ -267,6 +267,24 @@ export default async function Page({ params }: { params: Promise<{ state: string
               ))}
             </ul>
           </div>
+        )}
+
+        {st.slug === "washington" && (
+          <p>
+            Washington also has a capital gains excise tax on certain long-term gains: 7% on the
+            first $1 million of taxable gains and 9.9% above that (from tax year 2025), after a
+            standard deduction (see the{" "}
+            <a
+              href="https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-800 underline underline-offset-2"
+            >
+              Washington Department of Revenue capital gains tax guide
+            </a>
+            ). This excise tax does not apply to W-2 wages and is excluded from take-home paycheck
+            calculations.
+          </p>
         )}
 
         <p>

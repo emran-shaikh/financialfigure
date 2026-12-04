@@ -19,21 +19,64 @@ export const metadata: Metadata = pageMetadata({
 
 const usd = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const usd2 = (n: number) =>
+  n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const SALARIES = [40000, 60000, 75000, 100000, 150000, 200000, 250000];
+const tx = getState("texas")!;
+
+const comparisonRows = SALARIES.map((gross) => {
+  const r26 = calculatePaycheck({
+    grossAnnual: gross,
+    filing: "single",
+    preTaxAnnual: 0,
+    periodsPerYear: 26,
+    state: tx,
+    taxYear: 2026,
+  });
+  const r27 = calculatePaycheck({
+    grossAnnual: gross,
+    filing: "single",
+    preTaxAnnual: 0,
+    periodsPerYear: 26,
+    state: tx,
+    taxYear: 2027,
+  });
+  return {
+    gross,
+    net26: r26.net,
+    net27: r27.net,
+    diff: r27.net - r26.net,
+    fed26: r26.federalIncomeTax,
+    fed27: r27.federalIncomeTax,
+  };
+});
+
+const belowCapDiffs = comparisonRows
+  .filter((row) => row.gross <= PAYROLL_2026.socialSecurityWageBase)
+  .map((row) => Math.round(row.diff));
+const minBelowCapGain = Math.min(...belowCapDiffs);
+const maxBelowCapGain = Math.max(...belowCapDiffs);
+const row200k = comparisonRows.find((row) => row.gross === 200000)!;
+const rounded200kDiff = Math.round(row200k.diff);
+const formatted200kDiff =
+  rounded200kDiff >= 0 ? `+${usd(rounded200kDiff)}` : `-${usd(Math.abs(rounded200kDiff))}`;
+const extraSsTaxMax =
+  (PAYROLL_2027.socialSecurityWageBase - PAYROLL_2026.socialSecurityWageBase) *
+  PAYROLL_2027.socialSecurityRate;
 
 const faqs = [
   {
     q: "What is the 2027 standard deduction?",
-    a: "For tax year 2027 (IRS IR-2026-133 / Revenue Procedure 2026-35), the standard deduction rises to $16,600 for single filers (up $500 from $16,100 in 2026), $33,200 for married couples filing jointly (up $1,000 from $32,200), and $24,925 for heads of household (up $775 from $24,150).",
+    a: `For tax year 2027 (IRS IR-2026-133 / Revenue Procedure 2026-35), the standard deduction rises to ${usd(FEDERAL_2027.single.standardDeduction)} for single filers (up ${usd(FEDERAL_2027.single.standardDeduction - FEDERAL_2026.single.standardDeduction)} from ${usd(FEDERAL_2026.single.standardDeduction)} in 2026), ${usd(FEDERAL_2027.married.standardDeduction)} for married couples filing jointly (up ${usd(FEDERAL_2027.married.standardDeduction - FEDERAL_2026.married.standardDeduction)} from ${usd(FEDERAL_2026.married.standardDeduction)}), and ${usd(FEDERAL_2027.head.standardDeduction)} for heads of household (up ${usd(FEDERAL_2027.head.standardDeduction - FEDERAL_2026.head.standardDeduction)} from ${usd(FEDERAL_2026.head.standardDeduction)}).`,
   },
   {
     q: "What is the 2027 Social Security wage base limit?",
-    a: "The Social Security Administration (SSA) set the 2027 contribution and benefit base at $192,300, up from $184,500 in 2026. The 6.2% employee rate is unchanged, making the maximum employee Social Security tax $11,922.60 in 2027 (up $483.60 from $11,439.00 in 2026).",
+    a: `The Social Security Administration (SSA) set the 2027 contribution and benefit base at ${usd(PAYROLL_2027.socialSecurityWageBase)}, up from ${usd(PAYROLL_2026.socialSecurityWageBase)} in 2026. The 6.2% employee rate is unchanged, making the maximum employee Social Security tax ${usd2(PAYROLL_2027.socialSecurityWageBase * PAYROLL_2027.socialSecurityRate)} in 2027 (up ${usd2(extraSsTaxMax)} from ${usd2(PAYROLL_2026.socialSecurityWageBase * PAYROLL_2026.socialSecurityRate)} in 2026).`,
   },
   {
     q: "How do 2027 tax brackets change my paycheck?",
-    a: "For most workers earning under $184,500, wider 2027 federal tax brackets and the higher standard deduction slightly reduce federal income tax withheld, increasing take-home pay by roughly $95 to $450 per year. Workers earning $192,300 or more also pay 6.2% Social Security tax on an extra $7,800 of wages ($483.60).",
+    a: `For salaries below the 2026 Social Security wage base (${usd(PAYROLL_2026.socialSecurityWageBase)}), wider 2027 federal brackets and the higher standard deduction increase annual take-home pay across the table below from +${usd(minBelowCapGain)} to +${usd(maxBelowCapGain)} per year. Above ${usd(PAYROLL_2026.socialSecurityWageBase)}, the higher 2027 Social Security wage base (${usd(PAYROLL_2027.socialSecurityWageBase)}, up to ${usd2(extraSsTaxMax)} more Social Security tax) can offset the federal income tax savings or reduce net pay — for example ${formatted200kDiff} at ${usd(row200k.gross)}.`,
   },
   {
     q: "What are the 2027 401(k), IRA, and HSA contribution limits?",
@@ -51,33 +94,6 @@ function formatBracketRange(lower: number, upper: number | null) {
 }
 
 export default function TaxBrackets2027Page() {
-  const tx = getState("texas")!;
-  const comparisonRows = SALARIES.map((gross) => {
-    const r26 = calculatePaycheck({
-      grossAnnual: gross,
-      filing: "single",
-      preTaxAnnual: 0,
-      periodsPerYear: 26,
-      state: tx,
-      taxYear: 2026,
-    });
-    const r27 = calculatePaycheck({
-      grossAnnual: gross,
-      filing: "single",
-      preTaxAnnual: 0,
-      periodsPerYear: 26,
-      state: tx,
-      taxYear: 2027,
-    });
-    return {
-      gross,
-      net26: r26.net,
-      net27: r27.net,
-      diff: r27.net - r26.net,
-      fed26: r26.federalIncomeTax,
-      fed27: r27.federalIncomeTax,
-    };
-  });
 
   const singleRows = FEDERAL_2027.single.brackets.map((b, i) => ({
     rate: `${Math.round(b.rate * 100)}%`,

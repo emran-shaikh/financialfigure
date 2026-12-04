@@ -15,7 +15,7 @@ export default function AboutPage() {
   return (
     <PageShell
       title={`About ${SITE.name}`}
-      updated="2026-11-12"
+      updated="2026-12-03"
       crumbs={[{ href: "/about", label: "About" }]}
       intro={
         <p>

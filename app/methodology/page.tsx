@@ -16,6 +16,7 @@ export default function MethodologyPage() {
     <PageShell
       title="Methodology"
       updated="2026-12-03"
+      showSourcesLink={false}
       crumbs={[{ href: "/methodology", label: "Methodology" }]}
       intro={
         <p>

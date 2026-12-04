@@ -18,7 +18,8 @@ export default function MortgagesPage() {
   return (
     <PageShell
       title="Mortgage & home calculators"
-      crumbs={[{ href: "/mortgages", label: "Mortgage" }]}
+      updated="2026-12-03"
+      crumbs={[{ href: "/mortgages", label: "Mortgage & home" }]}
       adSlotId="category-mortgage-footer"
       collection={{
         path: "/mortgages",

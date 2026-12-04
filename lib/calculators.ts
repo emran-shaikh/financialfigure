@@ -66,10 +66,10 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "mortgage-calculator",
     title: "Mortgage Calculator",
-    seoTitle: "Mortgage Calculator 2026 — Payment, Taxes & PMI",
+    seoTitle: "Mortgage Calculator 2026: Monthly Payment With Taxes & Insurance",
     navTitle: "Mortgage calculator",
     description:
-      "Estimate your monthly mortgage payment including principal, interest, property tax, insurance, PMI and HOA, plus the total interest over the life of the loan.",
+      "Calculate your 2026 monthly mortgage payment with taxes, insurance, PMI & HOA. Example: a $400,000 home, 20% down, 6.5%, 30 years is about $2,573 a month.",
     category: "mortgage",
     featured: true,
     related: [

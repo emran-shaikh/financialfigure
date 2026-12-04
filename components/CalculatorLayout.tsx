@@ -73,20 +73,12 @@ export default function CalculatorLayout({
             {meta.title}
           </h1>
 
-          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            {meta.dataDriven ? (
-              <span>
-                Data reviewed{" "}
-                <time dateTime={updated || "2026-12-03"}>{updated || "2026-12-03"}</time>
-              </span>
-            ) : (
-              <span>Standard financial formula</span>
-            )}
-            <span>·</span>
+          <p className="mt-2 text-xs text-slate-500">
+            Data reviewed <time dateTime={updated || "2026-12-03"}>{updated || "2026-12-03"}</time> ·{" "}
             <Link href="/methodology" className="text-teal-800 underline underline-offset-2">
-              Sources &amp; methodology
+              Sources &amp; formulas
             </Link>
-          </div>
+          </p>
         </div>
 
         <div className="pt-1">

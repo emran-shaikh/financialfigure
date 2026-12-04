@@ -69,7 +69,8 @@ export default function MortgageCalculator() {
                 Total interest over the life of the loan: <strong>{usd(result.totalInterest)}</strong>
               </p>
               <p className="mt-1">
-                Total of {result.months} payments: <strong>{usd(result.totalOfPayments)}</strong>
+                Total principal and interest over {result.months} payments:{" "}
+                <strong>{usd(result.totalOfPayments)}</strong>
               </p>
             </>
           }
